@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Munin</title>
+<meta name="description" content="Talk to Munin, the AI you wear.">
+<meta name="theme-color" content="#0A0C0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Munin">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&family=Kumbh+Sans:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Lexend+Zetta:wght@500&display=swap">
+<style>
+.ma-wrap{display:flex;flex-wrap:wrap;gap:64px;align-items:center;justify-content:space-between}
+.ma-copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px;max-width:520px}
+.ma-guide{display:flex;flex-direction:column;gap:8px}
+.ma-guide button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:14px 18px;border:1px solid #E5E7EB;border-radius:14px;background:#FFFFFF;min-height:44px}
+.ma-guide button:hover{border-color:#CBD5E1}
+.ma-guide button[aria-selected="true"]{border-color:#2563EB;background:#F5F8FF}
+.ma-guide button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.ma-guide b{display:block;font-size:16px;font-weight:600;color:#0F172A}
+.ma-guide span.d{display:block;font-size:14px;line-height:1.5;color:#64748B;margin-top:2px}
+.ma-guide .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;color:#0F172A}
+.ma-guide button[aria-selected="true"] .ic{background:#2563EB;color:#FFFFFF}
+.ma-appear{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ma-appear .lb{font-size:13px;font-weight:600;color:#334155}
+.ma-pseg{display:inline-grid;grid-auto-flow:column;background:#EEF1F5;border-radius:12px;padding:3px;gap:3px}
+.ma-pseg button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;color:#64748B}
+.ma-pseg button[aria-pressed="true"]{background:#FFFFFF;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.ma-pseg button:focus-visible{outline:2px solid #2563EB}
+.ma-fsel{height:40px;border:1px solid #E2E8F0;border-radius:12px;padding:0 12px;background:#FFFFFF;font:inherit;font-size:13.5px;color:#0F172A}
+.ma-note{margin:0;font-size:13.5px;color:#64748B;display:flex;gap:8px;align-items:center}
+.ma-note i{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none}
+.ma-note.live i{background:#22C55E}
+
+.ma-phone{--bg:#F3F5F8;--bg2:#E9EDF2;--card:#FFFFFF;--card2:#F1F4F8;--ink:#0F172A;--sub:#5B6676;--faint:#8A94A3;--line:#E3E7ED;--track:#E2E7EE;--blue:#2563EB;--nav:rgba(255,255,255,.94);--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05);--r1:#6F8FB8;--r2:#16A34A;--r3:#2563EB;--chip:#FFFFFF;--btnI:#0F172A;--btnT:#FFFFFF;--vbg:radial-gradient(120% 90% at 50% 0%,#EEF3FF 0%,#FFFFFF 70%);--vink:#0F172A;
+  flex:0 1 380px;width:380px;max-width:100%;margin:0 auto;background:#0B0D10;border-radius:54px;padding:10px;box-shadow:0 40px 80px rgba(15,23,42,.25),0 8px 20px rgba(15,23,42,.12)}
+.ma-phone[data-mt="dark"]{--bg:#12161B;--bg2:#0A0C0F;--card:#1D2229;--card2:#262C34;--ink:#F4F6F8;--sub:#A3ADBA;--faint:#6F7986;--line:#2B3139;--track:#2E353E;--blue:#4C8DFF;--nav:rgba(30,35,42,.94);--shadow:0 12px 34px rgba(0,0,0,.45);--r1:#8EA7C7;--r2:#5FE26C;--r3:#4C8DFF;--chip:#262C34;--btnI:#F4F6F8;--btnT:#0B0D10;--vbg:radial-gradient(120% 90% at 50% 0%,#18233A 0%,#0E1218 75%);--vink:#F4F6F8}
+.ma-screen{position:relative;overscroll-behavior:contain;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);border-radius:45px;height:780px;max-height:calc(100vh - 40px);min-height:620px;overflow:hidden;display:flex;flex-direction:column;font-family:var(--mfont,'Be Vietnam Pro'),system-ui,sans-serif;color:var(--ink)}
+.ma-status{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:14.5px;font-weight:600;position:relative;color:var(--ink)}
+.ma-notch{position:absolute;left:50%;top:11px;width:112px;height:30px;margin-left:-56px;border-radius:18px;background:#000}
+.ma-status .r{display:flex;gap:6px;align-items:center}
+.ma-status svg{color:var(--ink)}
+.ma-view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.ma-view::-webkit-scrollbar{width:0}
+.ma-view>*{flex-shrink:0}
+.ma-cap{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.ma-sub{margin:0;font-size:13px;color:var(--sub)}
+.ma-h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0}
+.ma-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.ma-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#3B4A63,#151A22);color:#FFFFFF;font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid var(--card2)}
+.ma-streak{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:999px;padding:7px 11px 7px 9px;font-weight:600;font-size:14px;margin-left:-8px;box-shadow:var(--shadow)}
+.ma-day{display:inline-flex;align-items:center;background:var(--card);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.ma-day button{all:unset;cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink)}
+.ma-day button:disabled{opacity:.25;cursor:default}
+.ma-day button:focus-visible{outline:2px solid var(--blue)}
+.ma-day span{font-size:11.5px;font-weight:600;letter-spacing:.12em;padding:7px 12px;border-radius:999px;background:var(--card2);min-width:84px;text-align:center}
+.ma-batt{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--sub)}
+.ma-wm{font-family:'Lexend Zetta',sans-serif;font-size:19px;letter-spacing:-.02em;text-align:center;margin:2px 0 -2px;color:var(--ink)}
+.ma-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ma-ring{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:16px;padding:4px 0}
+.ma-ring:focus-visible{outline:2px solid var(--blue)}
+.ma-ring .rw{position:relative;width:100px;height:100px}
+.ma-ring .rw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ma-ring .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ma-ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ma-ring .val small{font-size:14px;font-weight:600;margin-left:1px;margin-top:6px}
+.ma-ring .lab{display:flex;align-items:center;gap:2px;white-space:nowrap;font-size:10.5px;letter-spacing:.1em}
+.ma-ring:hover .rw{transform:scale(1.03)}
+.ma-ring .rw{transition:transform .2s}
+.ma-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ma-tcard{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:96px;box-shadow:var(--shadow)}
+.ma-tcard:focus-visible{outline:2px solid var(--blue)}
+.ma-tcard .hd{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;letter-spacing:.1em;white-space:nowrap}
+.ma-tcard .bd{display:flex;align-items:center;gap:10px}
+.ma-tcard .bx{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:600;font-size:13px}
+.ma-tcard .bd b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ma-tcard .bd span{display:block;font-size:13px;color:var(--sub);margin-top:1px}
+.ma-myday{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.ma-plus{all:unset;cursor:pointer;width:46px;height:46px;border-radius:14px;background:var(--btnI);color:var(--btnT);display:flex;align-items:center;justify-content:center}
+.ma-plus:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-brief{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:15px 16px;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
+.ma-brief:focus-visible{outline:2px solid var(--blue)}
+.ma-brief .gr{margin-left:auto;color:var(--faint)}
+.ma-mom{background:var(--card);border-radius:20px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.ma-mom .hd{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.ma-mom .hd button{all:unset;cursor:pointer;color:var(--faint);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.ma-mi{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:14px;padding:8px 12px 8px 8px}
+.ma-mi:focus-visible{outline:2px solid var(--blue)}
+.ma-mi .blk{width:92px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;color:#FFFFFF;font-weight:600;font-size:17px;flex:none;font-variant-numeric:tabular-nums}
+.ma-mi .tt{flex:1;min-width:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.ma-mi .tt span{display:block;font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--sub);margin-top:2px}
+.ma-mi .tm{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--sub);text-align:right;line-height:1.6;font-variant-numeric:tabular-nums}
+.ma-mi .tm i{width:2px;height:30px;border-radius:2px;flex:none}
+.ma-nav{flex:none}
+.ma-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px 20px}
+.ma-tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;font-size:10.5px;font-weight:600;color:var(--faint);border-radius:18px}
+.ma-tabs button[aria-selected="true"]{color:var(--blue)}
+.ma-tabs button:focus-visible{outline:2px solid var(--blue)}
+.ma-orb{all:unset;cursor:pointer;flex:none;width:62px;height:62px;border-radius:50%;background:var(--nav);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.ma-orb span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#7AA7FF,#2563EB 55%,#1E3A8A);color:#FFFFFF;box-shadow:0 0 0 3px rgba(76,141,255,.25)}
+.ma-orb[aria-pressed="true"] span{box-shadow:0 0 0 5px rgba(76,141,255,.35)}
+.ma-orb:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ma-card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.ma-label{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin:4px 2px -4px}
+.ma-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ma-chip{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:9px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.ma-chip:focus-visible{outline:2px solid var(--blue)}
+.ma-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%}
+.ma-row:last-child{border-bottom:0}
+.ma-row b{font-size:14px;font-weight:600}
+.ma-row span{font-size:12.5px;color:var(--sub);line-height:1.45}
+.ma-row .a{display:block;color:var(--ink);opacity:.85;font-size:13.5px;line-height:1.55;margin-top:6px}
+.ma-thread{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.ma-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px 10px;color:var(--sub);font-size:14px;line-height:1.5}
+.ma-empty .big{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7AA7FF,#2563EB 55%,#1E3A8A);display:flex;align-items:center;justify-content:center;color:#FFFFFF;margin-bottom:6px}
+.ma-msg{max-width:86%;font-size:14.5px;line-height:1.5;padding:11px 14px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.ma-msg.u{align-self:flex-end;background:var(--blue);color:#FFFFFF;border-bottom-right-radius:6px}
+.ma-msg.m{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:var(--shadow)}
+.ma-msg.m .who{font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--faint);margin-bottom:4px}
+.ma-dots{display:inline-flex;gap:4px}
+.ma-dots span{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:maDot 1.2s infinite ease-in-out}
+.ma-dots span:nth-child(2){animation-delay:.15s}.ma-dots span:nth-child(3){animation-delay:.3s}
+@keyframes maDot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.ma-comp{display:flex;gap:8px;align-items:center;padding:10px 14px 12px}
+.ma-comp input{flex:1;min-width:0;font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;height:46px;outline:none;color:var(--ink);box-shadow:var(--shadow)}
+.ma-comp input::placeholder{color:var(--faint)}
+.ma-comp input:focus{border-color:var(--blue)}
+.ma-ib{all:unset;cursor:pointer;flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-sizing:border-box}
+.ma-ib.pri{background:var(--btnI);border-color:var(--btnI);color:var(--btnT)}
+.ma-ib.rec{background:#EF4444;border-color:#EF4444;color:#FFFFFF;box-shadow:0 0 0 6px rgba(239,68,68,.18)}
+.ma-ib:disabled{opacity:.4;cursor:default}
+.ma-ib:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-hint{text-align:center;font-size:12px;color:var(--faint);padding:0 14px}
+.ma-set{display:flex;flex-direction:column}
+.ma-set .it{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.ma-set .it:last-child{border-bottom:0}
+.ma-set .it b{display:block;font-size:14px;font-weight:600}
+.ma-set .it span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.ma-sw{all:unset;cursor:pointer;flex:none;width:46px;height:28px;border-radius:999px;background:var(--track);position:relative;box-sizing:border-box}
+.ma-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.ma-sw[aria-checked="true"]{background:var(--blue)}
+.ma-sw[aria-checked="true"]::after{left:21px}
+.ma-sw:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card2);border-radius:12px;padding:3px;gap:3px}
+.ma-seg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ma-seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ma-seg button{all:unset;cursor:pointer;text-align:center;font-size:12.5px;font-weight:600;padding:9px 4px;border-radius:9px;color:var(--sub)}
+.ma-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ma-seg button:focus-visible{outline:2px solid var(--blue)}
+.ma-fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ma-fonts button{all:unset;cursor:pointer;box-sizing:border-box;background:var(--card2);border:1px solid transparent;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ma-fonts button b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.ma-fonts button span{font-size:11px;color:var(--sub)}
+.ma-fonts button[aria-pressed="true"]{border-color:var(--blue);background:var(--card)}
+.ma-fonts button:focus-visible{outline:2px solid var(--blue)}
+.ma-range{width:100%;accent-color:var(--blue)}
+.ma-btn{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;font-size:14px;font-weight:600;padding:13px;border-radius:14px;background:var(--card);min-height:44px;box-shadow:var(--shadow)}
+.ma-btn.danger{color:#EF4444}
+.ma-btn.pri{background:var(--btnI);color:var(--btnT)}
+.ma-btn:focus-visible{outline:2px solid var(--blue)}
+.ma-search{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px;height:44px;outline:none;width:100%;box-sizing:border-box}
+.ma-search::placeholder{color:var(--faint)}
+.ma-search:focus{border-color:var(--blue)}
+.ma-app{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.ma-app:last-child{border-bottom:0}
+.ma-arow{display:flex;align-items:center;gap:12px;padding:11px 0}
+.ma-tile{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:600;font-size:15px}
+.ma-arow .tx{flex:1;min-width:0}
+.ma-arow .tx b{display:block;font-size:14px;font-weight:600}
+.ma-arow .tx span{display:block;font-size:12px;color:var(--sub);margin-top:1px;line-height:1.35}
+.ma-conn{all:unset;cursor:pointer;flex:none;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:999px;background:var(--btnI);color:var(--btnT)}
+.ma-conn.ing{background:var(--card2);color:var(--sub);cursor:default}
+.ma-conn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-chev{all:unset;cursor:pointer;flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.ma-chev[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ma-adet{display:flex;flex-direction:column;gap:10px;padding:2px 0 14px 52px}
+.ma-adet .p{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.ma-adet .p span{color:var(--sub);font-size:11.5px;display:block}
+.ma-link{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:#EF4444;align-self:flex-start}
+.ma-on{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--r2)}
+.ma-on i{width:6px;height:6px;border-radius:50%;background:var(--r2)}
+.ma-back{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.ma-sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:8;opacity:0;transition:opacity .25s}
+.ma-sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-radius:28px 28px 0 0;padding:10px 18px 28px;max-height:84%;overflow-y:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:14px}
+.ma-sheet.ma-open{transform:none}.ma-sheetbg.ma-open{opacity:1}
+.ma-grab{width:40px;height:5px;border-radius:5px;background:var(--line);align-self:center}
+.ma-shd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ma-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.ma-x:focus-visible{outline:2px solid var(--blue)}
+.ma-big{font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.ma-hbars{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.ma-hbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.ma-hbars i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--r1);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.ma-hbars span{font-size:10px;color:var(--faint);font-weight:600}
+.ma-split{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:3px}
+.ma-split i{display:block;height:100%}
+.ma-leg{display:flex;gap:16px;font-size:12.5px;color:var(--sub)}
+.ma-leg b{color:var(--ink)}
+.ma-toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--btnI);color:var(--btnT);font-size:13.5px;font-weight:600;padding:12px 16px;border-radius:14px;text-align:center;z-index:12}
+.ma-in{font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:0 14px;height:46px;outline:none;width:100%;box-sizing:border-box}
+.ma-in:focus{border-color:var(--blue)}
+.ma-pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;border-radius:999px;padding:6px 11px;background:rgba(34,197,94,.12);color:var(--r2);border:1px solid rgba(34,197,94,.3)}
+.ma-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.ma-pill.off{background:var(--card2);color:var(--sub);border-color:var(--line)}
+.ma-pill:focus-visible{outline:2px solid var(--blue)}
+.ma-h{margin:4px 0 0;font-size:25px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.ma-dev{display:flex;gap:14px;align-items:center}
+.ma-dev img{width:86px;height:auto;flex:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22))}
+.ma-dev .n{font-size:15px;font-weight:600}
+.ma-dev .s{font-size:12px;color:var(--sub);margin-top:2px}
+.ma-ears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.ma-ear{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:var(--card2);font-size:11.5px;color:var(--sub)}
+.ma-ear b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ma-ear em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--r2)}
+.ma-ear.out em{color:var(--faint)}
+.ma-ear.out b{color:var(--faint)}
+.ma-ear:focus-visible{outline:2px solid var(--blue)}
+.ma-ear.cs{cursor:default}
+.ma-bar{height:5px;border-radius:5px;background:var(--track);overflow:hidden}
+.ma-bar span{display:block;height:100%;background:var(--r2);border-radius:5px}
+.ma-ask{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;background:var(--btnI);color:var(--btnT);border-radius:20px;padding:14px 18px 14px 14px;min-height:72px}
+.ma-ask:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-ask .o{width:44px;height:44px;border-radius:50%;background:#2563EB;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.ma-ask b{display:block;font-size:15px}
+.ma-ask span.t{display:block;font-size:12.5px;opacity:.65;margin-top:2px}
+.ma-ask .go{margin-left:auto;opacity:.5;flex:none}
+.ma-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ma-modes button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:11.5px;font-weight:500;color:var(--sub)}
+.ma-modes button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);background:rgba(37,99,235,.07)}
+.ma-modes button:focus-visible{outline:2px solid var(--blue)}
+.ma-whs{display:flex;flex-direction:column}
+.ma-wh{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ma-wh:last-child{border-bottom:0}
+.ma-wh .dt{width:8px;height:8px;border-radius:50%;flex:none}
+.ma-wh .tx{flex:1;min-width:0;font-size:13.5px;font-weight:500;line-height:1.35}
+.ma-wh .tx span{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px}
+.ma-wb{all:unset;cursor:pointer;flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--sub);background:var(--card2)}
+.ma-wb:hover{color:var(--ink)}
+.ma-wb:focus-visible{outline:2px solid var(--blue)}
+.ma-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ma-hdr b{font-size:15px;font-weight:600;white-space:nowrap}
+.ma-hdr .ma-sub{text-align:right}
+.ma-tr{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px;align-items:center;margin:12px 0}
+.ma-tr select{font:inherit;font-size:13.5px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 10px;min-width:0}
+.ma-tbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(37,99,235,.1);color:var(--blue);border-radius:12px;padding:8px 8px 8px 12px;font-size:13px;font-weight:600}
+.ma-tbar span{display:flex;align-items:center;gap:6px}
+@media (prefers-reduced-motion:reduce){.ma-dots span{animation:none}.ma-sw::after,.ma-ring .arc,.ma-sheet,.ma-sheetbg,.ma-hbars i{transition:none}}
+@media (max-width:480px){.ma-screen{height:720px}.ma-phone{border-radius:46px}.ma-screen{border-radius:37px}.ma-ring .rw{width:88px;height:88px}.ma-ring .val{font-size:23px}}
+.ma-budbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.ma-budbtn:focus-visible{outline:2px solid var(--blue)}
+.ma-budbtn .lv{width:18px;height:9px;border-radius:3px;border:1.5px solid currentColor;position:relative;opacity:.8}
+.ma-budbtn .lv i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:1px;background:var(--r2)}
+.ma-dot{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--r2)}
+.ma-dot.off{color:var(--faint)}
+.ma-dot:focus-visible{outline:2px solid var(--blue)}
+.ma-voice{position:relative;border-radius:24px;overflow:hidden;height:210px;background:var(--vbg);cursor:pointer;touch-action:none;border:1px solid var(--line)}
+.ma-voice canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ma-voice .vt{position:absolute;left:0;right:0;bottom:18px;text-align:center;pointer-events:none;color:var(--vink)}
+.ma-voice .vt b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.ma-voice .vt span{display:block;font-size:12.5px;opacity:.65;margin-top:3px}
+.ma-voice .vm{position:absolute;left:50%;top:20px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px!important;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--vink);opacity:.7;pointer-events:none}
+.ma-voice:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-up{padding:18px 16px 8px}
+.ma-uph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ma-uph b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.ma-uph span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.ma-uph .ct{min-width:26px;height:26px;border-radius:999px;background:var(--card2);color:var(--ink);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0;padding:0 8px;font-variant-numeric:tabular-nums}
+.ma-nx{position:relative;display:flex;gap:14px;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.14);border-radius:16px;padding:14px 14px 14px 12px;margin-bottom:6px}
+.ma-phone[data-mt="dark"] .ma-nx{background:rgba(76,141,255,.09);border-color:rgba(76,141,255,.2)}
+.ma-nxt{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;padding-top:2px;color:var(--blue)}
+.ma-nxt .n{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.ma-nxt .ap{font-size:10.5px;font-weight:600;letter-spacing:.06em;margin-top:3px}
+.ma-nx .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:26px}
+.ma-nx .cat{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.ma-nx b{font-size:14.5px;font-weight:600;line-height:1.35}
+.ma-nx .src{font-size:12px;color:var(--sub)}
+.ma-nx .ma-ck{position:absolute;top:12px;right:12px}
+.ma-wacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ma-wbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:500;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.ma-wbtn.pri{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+.ma-wbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-ck{all:unset;cursor:pointer;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;box-sizing:border-box;transition:background .15s,color .15s,border-color .15s}
+.ma-ck:hover{border-color:var(--r2);color:var(--r2)}
+.ma-ck:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ma-wr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px 2px;border-top:1px solid var(--line)}
+.ma-wr:first-of-type{border-top:0}
+.ma-wt{all:unset;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ma-wt b{font-size:13.5px;font-weight:500;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ma-wr.op .ma-wt b{white-space:normal}
+.ma-wt span{font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ma-wt:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+.ma-wr .tm{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ma-wx{grid-column:2 / 4}
+.ma-wx .ma-wacts{margin-top:8px}
+.ma-done{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--r2);font-size:13.5px;font-weight:500;padding:18px 0 14px}
+.ma-held{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin:4px 2px 8px;padding-top:10px;border-top:1px solid var(--line)}
+</style>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#06080B;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+#app{padding:24px 0!important;border:0!important;width:auto}
+#app .ma-copy{display:none!important}
+#app .ma-wrap{display:block!important;margin:0!important}
+.ma-input,#ma-input{font-size:16px!important}
+@media (max-width:560px),(display-mode:standalone){
+  body{display:block}
+  #app{padding:0!important}
+  .ma-phone{width:100vw!important;max-width:none!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important}
+  .ma-screen{height:100dvh!important;max-height:none!important;min-height:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top,0px)}
+  .ma-status{display:none!important}
+  .ma-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+</style>
+</head>
+<body>
+<section id="app" style="padding: 40px 24px 120px; border-top: 1px solid #EEF0F3">
+<div class="ma-wrap" style="margin-top: 56px">
+<div class="ma-copy">
+<h2 style="margin: 0; font-family: var(--mfont, 'Be Vietnam Pro'), sans-serif; font-weight: 700; font-size: clamp(44px, 5.6vw, 76px); line-height: 0.98; letter-spacing: -0.04em"><span style="color: #2563EB">The app.</span> Everything Munin hears, in one place.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #64748B">This one works. Switch modes, snooze what Munin is about to tell you, start live translate, connect apps and ask it something real.</p>
+<div class="ma-guide" role="tablist" aria-label="App screens">
+<button type="button" role="tab" data-go="home" aria-selected="true"><span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span><span><b>Home</b><span class="d">Your buds, modes, what Munin will whisper next, and live translate.</span></span></button>
+<button type="button" role="tab" data-go="ask" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3"></path></svg></span><span><b>Ask</b><span class="d">Talk or type. Munin answers in a couple of sentences and can read it out.</span></span></button>
+<button type="button" role="tab" data-go="apps" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"></rect></svg></span><span><b>Connected apps</b><span class="d">Calendar, email, music, messages and more, so Munin can answer about your day.</span></span></button>
+<button type="button" role="tab" data-go="history" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span><b>History</b><span class="d">Every question you asked, saved and searchable.</span></span></button>
+<button type="button" role="tab" data-go="device" aria-selected="false"><span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="5"></rect><path d="M4 11h16"></path></svg></span><span><b>Device</b><span class="d">Noise control, voice, wake word, plus dark mode and fonts.</span></span></button>
+
+</div>
+<div class="ma-appear"><span class="lb">Look</span><div class="ma-pseg" role="group" aria-label="App theme"><button type="button" data-ptheme="light" aria-pressed="true">Light</button><button type="button" data-ptheme="dark" aria-pressed="false">Dark</button></div><label for="ma-fsel" class="lb">Font</label><select id="ma-fsel" class="ma-fsel"><option>Be Vietnam Pro</option><option>Albert Sans</option><option>Jost</option><option>Wix Madefor Display</option><option>Kumbh Sans</option><option>Golos Text</option><option>Mulish</option><option>System (SF Pro)</option></select></div>
+<p class="ma-note" id="ma-mode"><i></i><span>Connecting the app</span></p>
+</div>
+<div class="ma-phone" data-mt="light">
+<div class="ma-screen" id="ma-screen">
+<div class="ma-status"><span id="ma-clock">9:41</span><span class="ma-notch" aria-hidden="true"></span><span class="r" aria-hidden="true"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.45"></rect><rect x="2" y="2" width="15" height="8" rx="2" fill="#34C759"></rect><rect x="23" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" fill-opacity="0.45"></rect></svg></span></div>
+<div class="ma-view" id="ma-view"></div>
+<div id="ma-compwrap"></div>
+<div class="ma-nav"><nav class="ma-tabs" role="tablist" aria-label="Munin app tabs"><button type="button" role="tab" data-tab="home" aria-selected="true"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</button><button type="button" role="tab" data-tab="ask" aria-selected="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3"></path></svg>Ask</button><button type="button" role="tab" data-tab="apps" aria-selected="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"></rect></svg>Apps</button><button type="button" role="tab" data-tab="history" aria-selected="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>History</button><button type="button" role="tab" data-tab="device" aria-selected="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="5"></rect><path d="M4 11h16"></path></svg>Device</button></nav></div>
+</div>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $('ma-view'), screen = $('ma-screen'), phone = document.querySelector('.ma-phone');
+  var caseImg = window.MUNIN_CASE || ((document.querySelector('#top .mfloat img[data-case="graphite"]') || {}).src) || '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function load(k, d) { try { var v = localStorage.getItem('munin_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem('munin_' + k, JSON.stringify(v)); } catch (e) {} }
+  var H = 3600e3, now = Date.now();
+  var examples = [
+    { q: 'How do I say thank you for the meal in Japanese?', a: 'Say gochisousama deshita as you finish or leave. It thanks whoever made or served the meal.', t: now - H, ex: true },
+    { q: 'Remind me what a good tip is in the US', a: 'For sit down restaurants, 18 to 20 percent of the bill before tax is the norm. At a counter, a dollar or two is plenty.', t: now - 24 * H, ex: true }
+  ];
+  var S = {
+    tab: 'home', day: 0, anim: true, sheet: null,
+    history: load('history', examples),
+    settings: load('settings', { wake: true, aloud: true, screen: true, keep: true, noise: 'Noise cancel', duck: 20, voice: 'buttery' }),
+    thread: [], busy: false, listening: false, draft: '', hint: '', q: '', open: -1, confirm: false, aq: '', aopen: '', connecting: ''
+  };
+  var UI = load('app_ui', { theme: 'dark', font: 'Be Vietnam Pro' });
+  var FONTS = ['Be Vietnam Pro', 'Albert Sans', 'Jost', 'Wix Madefor Display', 'Kumbh Sans', 'Golos Text', 'Mulish', 'System (SF Pro)'];
+  function fstack(f) { return f === 'System (SF Pro)' ? '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue"' : "'" + f + "'"; }
+  var cap = { sample: null, tts: null, dict: null, ready: false };
+
+  var APPS = [
+    { id: 'gcal', n: 'Google Calendar', c: '#1A73E8', l: '31', d: 'Knows your schedule and can add events', ask: "What's my next meeting?", data: 'Calendar: today 3:00 PM Design review, 30 minutes, video call. Today 6:30 PM Gym. Tomorrow 10:00 AM Coffee with Priya at Blue Bottle.' },
+    { id: 'gmail', n: 'Gmail', c: '#EA4335', l: 'M', d: 'Reads and sums up your inbox', ask: 'Any important emails?', data: 'Gmail: 3 unread. Landlord: lease renewal needs a reply by Friday. Amazon: order shipped, arrives Tuesday. Priya: running 10 minutes late tomorrow.' },
+    { id: 'spotify', n: 'Spotify', c: '#1DB954', l: 'S', d: 'Plays music and knows what is on', ask: 'Play something to focus', data: 'Spotify: now playing the Late Night Drive playlist. Saved playlists include Deep Focus and Gym Mix.' },
+    { id: 'maps', n: 'Google Maps', c: '#34A853', l: 'G', d: 'Directions, traffic and places', ask: 'How long to get to the gym?', data: 'Google Maps: the gym is 12 minutes away by car right now, light traffic.' },
+    { id: 'whoop', n: 'WHOOP', c: '#2A2F36', l: 'W', d: 'Sleep, recovery and strain', ask: 'How did I sleep?', data: 'WHOOP: slept 7 hours 22 minutes, sleep 85 percent, recovery 73 percent, strain 8.8.' },
+    { id: 'whatsapp', n: 'WhatsApp', c: '#25D366', l: 'W', d: 'Reads and sends messages after you confirm', ask: 'Any new messages?', data: 'WhatsApp: 2 new chats. Mom: call me when you are free. College group: 14 messages about the reunion date.' },
+    { id: 'slack', n: 'Slack', c: '#4A154B', l: 'S', d: 'Catches you up on mentions', ask: 'What did I miss on Slack?', data: 'Slack: 2 mentions in #product. The design review moved to 3 PM, and Sam asked for the launch numbers.' },
+    { id: 'notion', n: 'Notion', c: '#191919', l: 'N', d: 'Finds notes and docs', ask: 'What is left on the launch plan?', data: 'Notion: Launch plan has 4 open tasks: pricing page, waitlist email, press list, demo video.' },
+    { id: 'uber', n: 'Uber', c: '#000000', l: 'U', d: 'Books rides after you confirm', ask: 'Get me a ride to the gym', data: 'Uber: a ride to the gym is about 9 dollars, driver 4 minutes away.' },
+    { id: 'outlook', n: 'Outlook', c: '#0F6CBD', l: 'O', d: 'Work email and calendar', ask: 'Any work email?', data: 'Outlook: 1 unread, the Q4 planning invite for Thursday.' },
+    { id: 'health', n: 'Apple Health', c: '#FF2D55', l: 'H', d: 'Steps and activity', ask: 'How many steps today?', data: 'Apple Health: 6,420 steps today, 3.1 miles.' },
+    { id: 'todoist', n: 'Todoist', c: '#E44332', l: 'T', d: 'Your to do list', ask: 'What is on my list today?', data: 'Todoist: 3 due today: reply to landlord, buy groceries, send the pitch deck.' }
+  ];
+  var appState = load('apps', null);
+  if (!appState) { appState = {}; ['gcal', 'gmail', 'spotify', 'maps', 'whoop'].forEach(function (k) { appState[k] = { on: true, act: false }; }); }
+  function appOn(id) { return appState[id] && appState[id].on; }
+  function appById(id) { for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i]; }
+  function appsOn() { return APPS.filter(function (a) { return appOn(a.id); }).length; }
+
+  var extra = load('moments', []);
+  var DAYS = [
+    { label: 'TODAY', q: 23, goal: 30, hf: 85, saved: 38, voice: 20, hours: [1, 4, 3, 2, 5, 3, 4, 1], streak: 12,
+      m: [
+        { k: 'brief', v: '4m', ic: 'sun', c: '#8EA7C7', t: 'Morning briefing', s: 'Weather, 2 meetings, 3 emails', a: '7:30 AM', b: '7:34 AM', q: 'Morning briefing', ans: 'Good morning. Light rain after lunch, your design review is at 3, and the landlord needs a reply by Friday.' },
+        { k: 'tr', v: 'JP', ic: 'globe', c: '#3B82F6', t: 'Translation', s: 'Thank you for the meal', a: '1:12 PM', b: '1:13 PM', q: 'How do I say thank you for the meal in Japanese?', ans: 'Say gochisousama deshita as you finish or leave.' },
+        { k: 'rem', v: '3:00', ic: 'bell', c: '#F59E0B', t: 'Reminder', s: 'Design review in 10 minutes', a: '2:50 PM', b: '2:50 PM', q: 'Reminder', ans: 'Your design review starts in 10 minutes. The link is in your calendar.' },
+        { k: 'run', v: '5.6', ic: 'run', c: '#2563EB', t: 'Run coaching', s: 'Pace updates every kilometer', a: '5:50 PM', b: '6:24 PM', q: 'Run coaching', ans: '5.6 kilometers at 6:04 per kilometer. Your last kilometer was the fastest.' }
+      ] },
+    { label: 'YESTERDAY', q: 31, goal: 30, hf: 78, saved: 49, voice: 24, hours: [2, 5, 4, 6, 3, 5, 4, 2], streak: 11,
+      m: [
+        { k: 'brief', v: '3m', ic: 'sun', c: '#8EA7C7', t: 'Morning briefing', s: 'Sunny, 1 meeting', a: '8:02 AM', b: '8:05 AM', q: 'Morning briefing', ans: 'Sunny all day. One meeting at 11 and nothing urgent in your inbox.' },
+        { k: 'scr', v: 'XLS', ic: 'screen', c: '#8B5CF6', t: 'Screen help', s: 'Fixed a VLOOKUP', a: '11:40 AM', b: '11:42 AM', q: 'Why is this VLOOKUP returning N/A?', ans: 'The IDs in column A have trailing spaces. Wrap the lookup value in TRIM.' },
+        { k: 'food', v: '6:30', ic: 'egg', c: '#F59E0B', t: 'Cooking timer', s: 'Jammy eggs', a: '7:10 PM', b: '7:17 PM', q: 'How long do I boil an egg for jammy yolks?', ans: 'Six and a half minutes from boiling, then into ice water.' }
+      ] },
+    { label: 'SAT', q: 17, goal: 30, hf: 92, saved: 27, voice: 16, hours: [0, 2, 3, 4, 2, 3, 2, 1], streak: 10,
+      m: [
+        { k: 'nav', v: '18m', ic: 'pin', c: '#16A34A', t: 'Directions', s: 'Walking to the farmers market', a: '10:15 AM', b: '10:33 AM', q: 'Walk me to the farmers market', ans: 'Head north on Main for 6 minutes, then left at the library. You are 18 minutes away.' },
+        { k: 'tr', v: 'ES', ic: 'globe', c: '#3B82F6', t: 'Translation', s: 'Ordering at a taqueria', a: '1:05 PM', b: '1:06 PM', q: 'How do I ask for no onions in Spanish?', ans: 'Say sin cebolla, por favor.' }
+      ] }
+  ];
+  (function () { var d = new Date(Date.now() - 2 * 864e5); DAYS[2].label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase(); })();
+
+  var I = {
+    mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3"></path>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"></rect>',
+    send: '<path d="M12 19V5M5 12l7-7 7 7"></path>',
+    spk: '<path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path>',
+    mute: '<path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M22 9l-6 6M16 9l6 6"></path>',
+    l: '<path d="M15 6l-6 6 6 6"></path>', r: '<path d="M9 6l6 6-6 6"></path>', d: '<path d="M6 9l6 6 6-6"></path>',
+    x: '<path d="M6 6l12 12M18 6L6 18"></path>', plus: '<path d="M12 5v14M5 12h14"></path>',
+    exp: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path>',
+    sun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>',
+    globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"></path>',
+    run: '<circle cx="15" cy="4.5" r="2"></circle><path d="M7 21l3-6 3 2 1 4M10 15l1-5 4 2 3 1M11 10l-4 1-1 3"></path>',
+    screen: '<rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path>',
+    egg: '<path d="M12 3c4 0 7 6 7 10a7 7 0 0 1-14 0c0-4 3-10 7-10z"></path>',
+    pin: '<path d="M12 21s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path>',
+    grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"></rect>',
+    clock: '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>',
+    bud: '<rect x="4" y="7" width="16" height="12" rx="5"></rect><path d="M4 11h16"></path>',
+    check: '<path d="M5 12l5 5 9-11"></path>',
+    flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 9.5 11 6 12 3z" fill="#F97316" stroke="#F97316"></path>',
+    focus: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle>',
+    swap: '<path d="M7 7h13l-3-3M17 17H4l3 3"></path>',
+    note: '<path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle>'
+  };
+  function ic(n, s, w) { return '<svg aria-hidden="true" width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + I[n] + '</svg>'; }
+  function ago(t) { var m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'now'; if (m < 60) return m + 'm ago'; var h = Math.round(m / 60); if (h < 24) return h + 'h ago'; return Math.round(h / 24) + 'd ago'; }
+  function toast(msg) { var old = screen.querySelector('.ma-toast'); if (old) old.remove(); var d = document.createElement('div'); d.className = 'ma-toast'; d.setAttribute('role', 'status'); d.textContent = msg; screen.appendChild(d); setTimeout(function () { d.remove(); }, 2400); }
+  function userName() { var w = load('websettings', null); return (w && w.name ? w.name : 'Anuj Yadav'); }
+
+  function ring(key, label, val, frac, color, unit) {
+    var r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, frac)));
+    return '<button type="button" class="ma-ring" data-sheet="' + key + '" aria-label="' + label + ' ' + val + (unit || '') + '. Open details"><div class="rw"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke-width="7" style="stroke:var(--track)"></circle><circle class="arc" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="7" style="stroke:' + color + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (S.anim ? c.toFixed(1) : off.toFixed(1)) + '" data-off="' + off.toFixed(1) + '"></circle></svg><div class="val">' + val + (unit ? '<small>' + unit + '</small>' : '') + '</div></div><span class="lab ma-cap">' + label + ic('r', 13, 3) + '</span></button>';
+  }
+
+  function moments(d) {
+    var list = d.m.slice();
+    if (S.day === 0) list = list.concat(extra.map(function (e) { return { k: 'rem', v: e.v, ic: 'bell', c: '#F59E0B', t: 'Reminder', s: e.t, a: e.w, b: e.w, q: 'Reminder', ans: 'I will remind you: ' + e.t + '.' }; }));
+    return list;
+  }
+
+  var MODES = {
+    everyday: { n: 'Everyday', ic: 'sun', sub: 'Your buds are connected.', desc: 'Normal answers and every heads up.', noise: null },
+    focus: { n: 'Focus', ic: 'focus', sub: 'Focus is on. Only urgent whispers.', desc: 'Answers stay under 10 seconds and only urgent whispers get through.', noise: 'Noise cancel' },
+    commute: { n: 'Commute', ic: 'pin', sub: 'Commute is on. Aware keeps you safe.', desc: 'Traffic and transit first, with Aware on so you hear the street.', noise: 'Aware' },
+    workout: { n: 'Workout', ic: 'run', sub: 'Workout is on. Pace every kilometer.', desc: 'Pace and time every kilometer, and your music stays loud.', noise: 'Noise cancel' }
+  };
+  var whispers = load('whispers2', [
+    { t: 'Design review starts in 10 minutes', cat: 'Meeting', tm: '2:50 PM', src: 'Google Calendar', u: true },
+    { t: 'Reply to your landlord about the lease', cat: 'Email', tm: 'Fri', src: 'Gmail · due Friday', u: true },
+    { t: 'Leave now to make the gym by 6:30', cat: 'Travel', tm: '6:10 PM', src: 'Google Maps · light traffic', u: false },
+    { t: 'Your morning briefing', cat: 'Briefing', tm: '7:30 AM', src: 'Tomorrow · 4 minutes', u: false }
+  ]);
+  S.wopen = -1;
+  S.mode = load('mode', 'everyday'); S.ears = { L: true, R: true }; S.trans = null; S.tfrom = 'English'; S.tto = 'Spanish';
+  var LANGS = ['English', 'Spanish', 'Hindi', 'Japanese', 'French', 'Mandarin', 'German'];
+  function greeting() { var h = new Date().getHours(); return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+  function renderHome() {
+    var st = S.settings, md = MODES[S.mode], nm = userName().split(' ')[0];
+    var earTxt = function (k, pct) { var on = S.ears[k]; return '<button type="button" class="ma-ear' + (on ? '' : ' out') + '" data-ear="' + k + '" aria-pressed="' + on + '" aria-label="' + (k === 'L' ? 'Left' : 'Right') + ' bud ' + (on ? 'in ear' : 'out') + '. Tap to change">' + (k === 'L' ? 'Left' : 'Right') + '<b>' + pct + '%</b><div class="ma-bar"><span style="width:' + pct + '%"></span></div><em>' + (on ? 'In ear' : 'Out') + '</em></button>'; };
+    var both = S.ears.L && S.ears.R, none = !S.ears.L && !S.ears.R;
+    var devSub = none ? 'Both buds out · Music paused' : !both ? (S.ears.L ? 'Right' : 'Left') + ' bud out · Mono audio' : esc(st.noise) + ' · Music at ' + st.duck + '% while Munin talks';
+    var list = whispers.map(function (w, i) { return { w: w, i: i }; }).filter(function (x) { return S.mode !== 'focus' || x.w.u; });
+    var hidden = whispers.length - list.length;
+    var acts = function (i, big) { return '<div class="ma-wacts"><button type="button" class="ma-wbtn' + (big ? ' pri' : '') + '" data-wplay="' + i + '">' + ic('spk', 14) + 'Hear now</button><button type="button" class="ma-wbtn" data-wsnooze="' + i + '" aria-label="Snooze 10 minutes">' + ic('clock', 14) + 'Snooze</button></div>'; };
+    var tsplit = function (tm) { var m = /^(\S+)\s(AM|PM)$/.exec(tm); return m ? '<span class="n">' + m[1] + '</span><span class="ap">' + m[2] + '</span>' : '<span class="n">' + esc(tm) + '</span>'; };
+    var feat = list[0], rest = list.slice(1);
+    var wl = feat ? '<div class="ma-nx"><div class="ma-nxt">' + tsplit(feat.w.tm) + '</div><div class="bd"><span class="cat">Next · ' + esc(feat.w.cat) + '</span><b>' + esc(feat.w.t) + '</b><span class="src">' + esc(feat.w.src) + '</span>' + acts(feat.i, true) + '</div><button type="button" class="ma-ck" data-wdone="' + feat.i + '" aria-label="Mark done: ' + esc(feat.w.t) + '">' + ic('check', 14, 2.6) + '</button></div>' : '';
+    wl += rest.map(function (x) { var op = S.wopen === x.i; return '<div class="ma-wr' + (op ? ' op' : '') + '"><button type="button" class="ma-ck" data-wdone="' + x.i + '" aria-label="Mark done: ' + esc(x.w.t) + '">' + ic('check', 14, 2.6) + '</button><button type="button" class="ma-wt" data-wopen="' + x.i + '" aria-expanded="' + op + '"><b>' + esc(x.w.t) + '</b><span>' + esc(x.w.cat) + ' · ' + esc(x.w.src) + '</span></button><span class="tm">' + esc(x.w.tm) + '</span>' + (op ? '<div class="ma-wx">' + acts(x.i, false) + '</div>' : '') + '</div>'; }).join('');
+    var opt = function (v) { return LANGS.map(function (l) { return '<option' + (l === v ? ' selected' : '') + '>' + l + '</option>'; }).join(''); };
+    var recent = S.history.slice(0, 3).map(function (h, i) { return '<button type="button" class="ma-row" data-hist="' + i + '"><b>' + esc(h.q) + '</b><span>' + esc(ago(h.t)) + '</span></button>'; }).join('');
+    return '<div class="ma-top"><span class="ma-wm" style="font-size:15px;margin:0">munin</span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="ma-dot' + (st.wake ? '' : ' off') + '" data-act="wake" aria-pressed="' + st.wake + '" aria-label="' + (st.wake ? 'Listening for Hey Munin. Tap to turn off' : 'Wake word off. Tap to turn on') + '">' + ic('mic', 16) + '</button><button type="button" class="ma-budbtn" data-sheet="buds" aria-label="Your buds, ' + (none ? 'both out' : 'battery 84 percent') + '">' + ic('bud', 17, 1.8) + (none ? 'Out' : '84%') + '<span class="lv" aria-hidden="true"><i style="right:' + (none ? '100' : '18') + '%"></i></span></button></span></div>' +
+      '<div><p class="ma-h">' + greeting() + ', ' + esc(nm) + '</p><p class="ma-sub">' + (none ? 'Your buds are in the case.' : !both ? (S.ears.L ? 'Right' : 'Left') + ' bud is out. ' + md.sub : md.sub) + '</p></div>' +
+      '<div class="ma-voice" id="ma-voice" role="button" tabindex="0" aria-label="Talk to Munin"><canvas id="ma-wave" aria-hidden="true"></canvas><span class="vm">' + (st.wake ? 'LISTENING FOR HEY MUNIN' : 'WAKE WORD OFF') + '</span><span class="vt"><b>Tap to talk</b><span>Or just say Hey Munin</span></span></div>' +
+      '<p class="ma-label">Mode</p><div class="ma-modes" role="group" aria-label="Mode">' + Object.keys(MODES).map(function (k) { return '<button type="button" data-mode="' + k + '" aria-pressed="' + (S.mode === k) + '">' + ic(MODES[k].ic, 20) + MODES[k].n + '</button>'; }).join('') + '</div><p class="ma-sub" style="margin-top:-6px;font-size:12.5px">' + md.desc + '</p>' +
+      '<div class="ma-card ma-up"><div class="ma-uph"><div><b>Up next</b><span>What Munin will say in your ear</span></div><span class="ct">' + list.length + '</span></div>' + (wl || '<div class="ma-done">' + ic('check', 18, 2.4) + '<span>You are all caught up</span></div>') + (hidden ? '<p class="ma-held">' + ic('focus', 13) + hidden + ' more held until Focus ends</p>' : '') + '</div>' +
+      '<div class="ma-card"><div class="ma-hdr"><b>Live translate</b>' + ic('globe', 18) + '</div><p class="ma-sub" style="font-size:12.5px">Talk with anyone. You hear them in your language, they hear you in theirs.</p>' +
+      '<div class="ma-tr"><label for="ma-tfrom" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From</label><select id="ma-tfrom">' + opt(S.tfrom) + '</select><button type="button" class="ma-wb" data-act="swap" aria-label="Swap languages" style="width:36px;height:36px">' + ic('swap', 16) + '</button><label for="ma-tto" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">To</label><select id="ma-tto">' + opt(S.tto) + '</select></div>' +
+      '<button type="button" class="ma-btn pri" data-act="trans" style="box-shadow:none">Start translating</button></div>' +
+      '<p class="ma-label">Try asking</p><div class="ma-chips">' + ["What's my next meeting?", 'Any important emails?', 'How did I sleep?', 'Say thank you in Japanese'].map(function (c) { return '<button type="button" class="ma-chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      (recent ? '<p class="ma-label">Recent</p><div class="ma-card" style="padding:4px 14px">' + recent + '</div>' : '');
+  }
+
+  function renderAsk() {
+    var msgs = S.thread.map(function (m) {
+      if (m.r === 'u') return '<div class="ma-msg u">' + esc(m.text) + '</div>';
+      return '<div class="ma-msg m"><div class="who">MUNIN</div>' + (m.text ? esc(m.text) : '<span class="ma-dots" aria-label="Thinking"><span></span><span></span><span></span></span>') + '</div>';
+    }).join('');
+    var sugg = ["What's my next meeting?", 'Any important emails?', 'How did I sleep?', 'Say thank you in Japanese'];
+    var body = msgs || '<div class="ma-empty"><div class="big">' + ic('mic', 34) + '</div><b style="color:var(--ink);font-size:18px">Ask me anything</b>Tap the mic or type. I keep answers short, like I would in your ear.<div class="ma-chips" style="justify-content:center;margin-top:8px">' + sugg.map(function (c) { return '<button type="button" class="ma-chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div></div>';
+    return '<div class="ma-top"><button type="button" class="ma-back" data-gohome aria-label="Back to home">' + ic('l', 18, 2.4) + '</button><span style="font-size:17px;font-weight:600">Ask Munin</span>' +
+      (cap.tts ? '<button type="button" class="ma-back" data-act="aloud" aria-label="' + (S.settings.aloud ? 'Turn off reading answers aloud' : 'Turn on reading answers aloud') + '" aria-pressed="' + S.settings.aloud + '">' + ic(S.settings.aloud ? 'spk' : 'mute', 18) + '</button>' : '<span style="width:38px"></span>') + '</div>' +
+      (S.trans ? '<div class="ma-tbar"><span>' + ic('globe', 16) + ' Translating ' + esc(S.trans.from) + ' to ' + esc(S.trans.to) + '</span><button type="button" class="ma-chip" data-act="stoptrans" style="padding:6px 11px">Stop</button></div>' : '') + '<div class="ma-thread" aria-live="polite">' + body + '</div>';
+  }
+
+  function renderComposer() {
+    var w = $('ma-compwrap');
+    if (S.tab !== 'ask') { w.innerHTML = ''; return; }
+    w.innerHTML = (S.hint ? '<div class="ma-hint" id="ma-hint">' + esc(S.hint) + '</div>' : '') + '<form class="ma-comp" id="ma-form">' +
+      '<button type="button" class="ma-ib' + (S.listening ? ' rec' : '') + '" id="ma-mic" aria-label="' + (S.listening ? 'Stop listening' : 'Talk to Munin') + '"' + (S.busy ? ' disabled' : '') + '>' + ic(S.listening ? 'stop' : 'mic', 20) + '</button>' +
+      '<label for="ma-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Question for Munin</label>' +
+      '<input id="ma-input" autocomplete="off" placeholder="' + (S.listening ? 'Listening' : 'Ask Munin') + '" value="' + esc(S.draft) + '">' +
+      '<button type="submit" class="ma-ib pri" aria-label="Send"' + (S.busy ? ' disabled' : '') + '>' + ic('send', 18, 2.4) + '</button></form>';
+    $('ma-input').addEventListener('input', function (e) { S.draft = e.target.value; });
+    $('ma-form').addEventListener('submit', function (e) { e.preventDefault(); send(S.draft); });
+    $('ma-mic').addEventListener('click', micClick);
+  }
+
+  function renderApps() {
+    var q = S.aq.trim().toLowerCase();
+    var match = APPS.filter(function (a) { return !q || (a.n + ' ' + a.d).toLowerCase().indexOf(q) > -1; });
+    var row = function (a) {
+      var on = appOn(a.id), open = S.aopen === a.id, st = appState[a.id] || {};
+      var right = on ? '<button type="button" class="ma-chev" data-aopen="' + a.id + '" aria-expanded="' + open + '" aria-label="' + esc(a.n) + ' settings">' + ic('d', 16) + '</button>'
+        : '<button type="button" class="ma-conn' + (S.connecting === a.id ? ' ing' : '') + '" data-aconn="' + a.id + '">' + (S.connecting === a.id ? 'Connecting' : 'Connect') + '</button>';
+      var det = on && open ? '<div class="ma-adet"><div class="p"><div>Let Munin take actions<span>It always asks you first</span></div><button type="button" class="ma-sw" role="switch" aria-label="Let Munin take actions in ' + esc(a.n) + '" aria-checked="' + !!st.act + '" data-aact="' + a.id + '"></button></div><button type="button" class="ma-chip" data-ask="' + esc(a.ask) + '" style="align-self:flex-start">Ask: ' + esc(a.ask) + '</button><button type="button" class="ma-link" data-aoff="' + a.id + '">Disconnect</button></div>' : '';
+      return '<div class="ma-app"><div class="ma-arow"><span class="ma-tile" aria-hidden="true" style="background:' + a.c + '">' + a.l + '</span><span class="tx"><b>' + esc(a.n) + '</b><span>' + (on ? '<span class="ma-on"><i></i>Connected</span>' : esc(a.d)) + '</span></span>' + right + '</div>' + det + '</div>';
+    };
+    var con = match.filter(function (a) { return appOn(a.id); }), more = match.filter(function (a) { return !appOn(a.id); });
+    return '<div class="ma-top"><span class="ma-h2">Connected apps</span><span class="ma-sub">' + appsOn() + ' on</span></div>' +
+      '<p class="ma-sub" style="margin-top:-8px;line-height:1.5">Munin uses these to answer about your day. Nothing is shared until you connect it.</p>' +
+      '<label for="ma-asearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search apps</label><input class="ma-search" id="ma-asearch" placeholder="Search apps" value="' + esc(S.aq) + '">' +
+      (con.length ? '<p class="ma-label">Connected</p><div class="ma-card" style="padding:2px 14px">' + con.map(row).join('') + '</div>' : '') +
+      (more.length ? '<p class="ma-label">More apps</p><div class="ma-card" style="padding:2px 14px">' + more.map(row).join('') + '</div>' : '') +
+      (!con.length && !more.length ? '<div class="ma-empty">No app called that yet.</div>' : '') +
+      '<p class="ma-sub" style="font-size:11.5px;text-align:center">App data in this preview is sample data.</p>';
+  }
+
+  function renderHistory() {
+    var q = S.q.trim().toLowerCase();
+    var items = S.history.map(function (h, i) { return { h: h, i: i }; }).filter(function (x) { return !q || (x.h.q + ' ' + x.h.a).toLowerCase().indexOf(q) > -1; });
+    var list = items.map(function (x) {
+      var open = S.open === x.i;
+      return '<button type="button" class="ma-row" data-open="' + x.i + '" aria-expanded="' + open + '"><b>' + esc(x.h.q) + '</b><span>' + esc(ago(x.h.t)) + (x.h.ex ? ' · example' : '') + '</span>' + (open ? '<span class="a">' + esc(x.h.a) + '</span>' : '') + '</button>';
+    }).join('');
+    return '<div class="ma-top"><span class="ma-h2">History</span><span class="ma-sub">' + S.history.length + ' saved</span></div>' +
+      '<label for="ma-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search history</label><input class="ma-search" id="ma-search" placeholder="Search what you asked" value="' + esc(S.q) + '">' +
+      '<div class="ma-card" style="padding:4px 14px">' + (list || '<div class="ma-empty" style="padding:28px 6px">' + (q ? 'Nothing matches that search.' : 'Nothing saved yet. Ask Munin something and it shows up here.') + '</div>') + '</div>' +
+      (S.history.length ? (S.confirm ? '<div class="ma-card" style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px">Delete all saved conversations?</b><div style="display:flex;gap:8px"><button type="button" class="ma-btn" data-act="cancelclear">Keep them</button><button type="button" class="ma-btn danger" data-act="doclear">Delete all</button></div></div>' : '<button type="button" class="ma-btn danger" data-act="clear">Clear history</button>') : '');
+  }
+
+  function sw(key, label, desc) { return '<div class="it"><div><b>' + label + '</b><span>' + desc + '</span></div><button type="button" class="ma-sw" role="switch" aria-label="' + label + '" aria-checked="' + !!S.settings[key] + '" data-sw="' + key + '"></button></div>'; }
+  function renderDevice() {
+    var st = S.settings;
+    var voices = [['buttery', 'Calm'], ['airy', 'Bright'], ['glassy', 'Crisp'], ['rounded', 'Warm']];
+    return '<div class="ma-top"><span class="ma-h2">Device</span></div>' +
+      '<div class="ma-card" style="display:flex;gap:14px;align-items:center">' + (caseImg ? '<img src="' + caseImg + '" alt="" style="width:88px;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))">' : '') + '<div><div style="font-size:15px;font-weight:600">Munin Graphite</div><div class="ma-sub" style="font-size:12px;margin-top:2px">Connected · Left 84% · Right 81% · Case 62%</div></div></div>' +
+      '<p class="ma-label">Appearance</p><div class="ma-card" style="display:flex;flex-direction:column;gap:12px"><div class="ma-seg c2">' + [['dark', 'Dark'], ['light', 'Light']].map(function (t) { return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (UI.theme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="ma-fonts">' + FONTS.map(function (f) { return '<button type="button" data-font="' + f + '" aria-pressed="' + (UI.font === f) + '" style="font-family:' + fstack(f).replace(/"/g, '&quot;') + ',sans-serif"><b>Aa 84%</b><span>' + f + '</span></button>'; }).join('') + '</div></div>' +
+      '<p class="ma-label">Noise control</p><div class="ma-seg">' + ['Noise cancel', 'Off', 'Aware'].map(function (n) { return '<button type="button" data-noise="' + n + '" aria-pressed="' + (st.noise === n) + '">' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="ma-card"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><label for="ma-duck">Music while Munin talks</label><span id="ma-duckv" style="font-variant-numeric:tabular-nums;color:var(--blue)">' + st.duck + '%</span></div><input type="range" class="ma-range" id="ma-duck" min="0" max="100" step="5" value="' + st.duck + '" style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:4px"><span>Pause it</span><span>Keep it loud</span></div></div>' +
+      '<p class="ma-label">Munin\'s voice</p><div class="ma-seg c4">' + voices.map(function (v) { return '<button type="button" data-voice="' + v[0] + '" aria-pressed="' + (st.voice === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="ma-card" style="padding:2px 16px"><div class="ma-set">' + sw('wake', 'Hey Munin', 'Start a question hands free') + sw('aloud', 'Read answers aloud', 'Hear the answer, not just see it') + sw('screen', 'Screen help', 'Let Munin look at your screen when you ask') + sw('keep', 'Save conversations', 'Keep questions in History') + '</div></div>' +
+      '<p class="ma-label">What Munin remembers</p><div class="ma-card" style="padding:4px 16px">' + (MEMS.length ? MEMS.map(function (x, i) { return '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)"><span style="font-size:14px;line-height:1.4">' + esc(x.f) + '</span><button type="button" data-memdel="' + i + '" aria-label="Forget: ' + esc(x.f) + '" style="all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--sub);padding:4px 2px">Forget</button></div>'; }).join('') : '<p style="margin:12px 0;font-size:13.5px;color:var(--sub);line-height:1.5">Nothing yet. Say "remember that I like window seats" and it shows up here.</p>') + '</div>' +
+      '<button type="button" class="ma-btn" data-act="find">Find my buds</button>';
+  }
+
+  /* sheets */
+  function briefText() {
+    var parts = [];
+    if (appOn('whoop')) parts.push('You slept 7 hours 22 minutes and recovery is 73 percent, so a normal workout is fine.');
+    if (appOn('gcal')) parts.push('Your design review is at 3, and the gym is at 6:30.');
+    if (appOn('gmail')) parts.push('Three unread emails. The landlord needs a reply about the lease by Friday.');
+    if (appOn('maps')) parts.push('The gym is 12 minutes away with light traffic.');
+    if (appOn('spotify')) parts.push('Want your Deep Focus playlist for the morning?');
+    if (!parts.length) parts.push('Connect your calendar, email and other apps, and your briefing will cover your whole day.');
+    return 'Good ' + (new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening') + ', ' + userName().split(' ')[0] + '. ' + parts.join(' ');
+  }
+  function sheetHTML(k) {
+    var d = DAYS[S.day], head = function (cap, title) { return '<div class="ma-grab"></div><div class="ma-shd"><div><div class="ma-cap" style="color:var(--faint)">' + cap + '</div><div class="ma-h2" style="margin-top:4px">' + title + '</div></div><button type="button" class="ma-x" data-close aria-label="Close">' + ic('x', 16, 2.4) + '</button></div>'; };
+    if (k === 'q') {
+      var mx = Math.max.apply(null, d.hours), lab = ['7a', '9a', '11a', '1p', '3p', '5p', '7p', '9p'];
+      return head(d.label, 'Questions') + '<div style="display:flex;align-items:baseline;gap:8px"><span class="ma-big">' + d.q + '</span><span class="ma-sub">of your ' + d.goal + ' a day average</span></div><div class="ma-card" style="background:var(--card2);box-shadow:none"><div class="ma-cap" style="color:var(--faint);font-size:10px">When you asked</div><div class="ma-hbars">' + d.hours.map(function (h, i) { return '<div><i style="height:' + (S.sheetAnim ? 0 : Math.max(4, h / mx * 100)) + '%" data-h="' + Math.max(4, h / mx * 100) + '"></i><span>' + lab[i] + '</span></div>'; }).join('') + '</div></div><p class="ma-sub" style="line-height:1.55">Your busiest hour was the afternoon. Most questions were quick facts and translations.</p>';
+    }
+    if (k === 'hf') {
+      var typed = d.q - d.voice;
+      return head(d.label, 'Hands free') + '<div style="display:flex;align-items:baseline;gap:8px"><span class="ma-big" style="color:var(--r2)">' + d.hf + '%</span><span class="ma-sub">asked without your phone</span></div><div class="ma-split"><i style="width:' + (d.voice / d.q * 100) + '%;background:var(--r2)"></i><i style="flex:1;background:var(--track)"></i></div><div class="ma-leg"><span><b>' + d.voice + '</b> by voice</span><span><b>' + typed + '</b> typed in the app</span></div><p class="ma-sub" style="line-height:1.55">Every question you say out loud is one less time you unlock your phone.</p>';
+    }
+    if (k === 'ts') return head(d.label, 'Time saved') + '<div style="display:flex;align-items:baseline;gap:8px"><span class="ma-big" style="color:var(--r3)">' + d.saved + '</span><span class="ma-sub">minutes, estimated</span></div><div class="ma-card" style="background:var(--card2);box-shadow:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center"><div><div style="font-size:20px;font-weight:600">' + d.q + '</div><div class="ma-sub" style="font-size:11px">questions</div></div><div><div style="font-size:20px;font-weight:600">' + d.voice + '</div><div class="ma-sub" style="font-size:11px">phone unlocks skipped</div></div><div><div style="font-size:20px;font-weight:600">0.8s</div><div class="ma-sub" style="font-size:11px">avg reply</div></div></div><p class="ma-sub" style="line-height:1.55">Counted from the time it takes to unlock, open an app and type each question.</p>';
+    if (k === 'brief') return head('Daily briefing', userName().split(' ')[0] + '\'s day') + '<p style="margin:0;font-size:16px;line-height:1.6">' + esc(briefText()) + '</p><div style="display:flex;gap:8px">' + (cap.tts ? '<button type="button" class="ma-btn pri" data-act="playbrief">Play in my ear</button>' : '') + '<button type="button" class="ma-btn" data-ask="Tell me more about my day">Ask a follow up</button></div><p class="ma-sub" style="font-size:11.5px">Built from ' + appsOn() + ' connected apps. Sample data in this preview.</p>';
+    if (k === 'buds') {
+      var st3 = S.settings, eb = function (k2, pct) { var on = S.ears[k2]; return '<button type="button" class="ma-ear' + (on ? '' : ' out') + '" data-ear="' + k2 + '" aria-pressed="' + on + '">' + (k2 === 'L' ? 'Left' : 'Right') + '<b>' + pct + '%</b><div class="ma-bar"><span style="width:' + pct + '%"></span></div><em>' + (on ? 'In ear' : 'Out') + '</em></button>'; };
+      return head('Connected', 'Munin Graphite') + '<div style="display:flex;justify-content:center">' + (caseImg ? '<img src="' + caseImg + '" alt="Munin Graphite case" style="width:160px;height:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.28))">' : '') + '</div>' +
+        '<div class="ma-ears" style="margin-top:0">' + eb('L', 84) + eb('R', 81) + '<div class="ma-ear cs">Case<b>62%</b><div class="ma-bar"><span style="width:62%"></span></div><em style="color:var(--sub)">Charging</em></div></div>' +
+        '<p class="ma-sub" style="font-size:12px;margin-top:-4px">Tap a bud to take it out or put it back in.</p>' +
+        '<div class="ma-seg">' + ['Noise cancel', 'Off', 'Aware'].map(function (n) { return '<button type="button" data-noise="' + n + '" aria-pressed="' + (st3.noise === n) + '">' + n + '</button>'; }).join('') + '</div>' +
+        '<div style="display:flex;gap:8px"><button type="button" class="ma-btn" data-act="find" style="box-shadow:none;background:var(--card2)">Find my buds</button><button type="button" class="ma-btn" data-tab="device" style="box-shadow:none;background:var(--card2)">All settings</button></div>';
+    }
+    if (k === 'add') return head('My Day', 'New reminder') + '<form id="ma-addf" style="display:flex;flex-direction:column;gap:10px"><label for="ma-addt" class="ma-sub" style="font-weight:600">What should Munin remind you about?</label><input class="ma-in" id="ma-addt" placeholder="Call the landlord" autocomplete="off"><label for="ma-addw" class="ma-sub" style="font-weight:600">When</label><select class="ma-in" id="ma-addw"><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option><option>Tomorrow, 9:00 AM</option></select><p id="ma-adderr" class="ma-sub" style="color:#EF4444" hidden>Type what to be reminded about.</p><button type="submit" class="ma-btn pri">Add to My Day</button></form>';
+    if (k.indexOf('mom') === 0) {
+      var m = moments(d)[+k.slice(3)];
+      return head(m.t, esc(m.s)) + '<div class="ma-meta ma-sub">' + esc(m.a) + (m.b !== m.a ? ' to ' + esc(m.b) : '') + '</div><div class="ma-msg u" style="max-width:100%">' + esc(m.q) + '</div><div class="ma-msg m" style="max-width:100%"><div class="who">MUNIN</div>' + esc(m.ans) + '</div><button type="button" class="ma-btn" data-ask="' + esc('Follow up on: ' + m.s) + '">Ask a follow up</button>';
+    }
+    return '';
+  }
+  function openSheet(k) {
+    closeSheet(true);
+    S.sheet = k; S.sheetAnim = true;
+    var bg = document.createElement('div'); bg.className = 'ma-sheetbg'; bg.setAttribute('data-close', '');
+    var sh = document.createElement('div'); sh.className = 'ma-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.innerHTML = sheetHTML(k);
+    screen.appendChild(bg); screen.appendChild(sh);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('ma-open'); sh.classList.add('ma-open'); sh.querySelectorAll('.ma-hbars i').forEach(function (b) { b.style.height = b.dataset.h + '%'; }); var x = sh.querySelector('.ma-x'); if (x) x.focus({ preventScroll: true }); screen.scrollTop = 0; }); });
+    var f = sh.querySelector('#ma-addf');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var t = sh.querySelector('#ma-addt').value.trim(); if (!t) { sh.querySelector('#ma-adderr').hidden = false; return; } var w = sh.querySelector('#ma-addw').value; extra.push({ t: t, w: w, v: w.replace(/ ?(AM|PM)/, '').replace('Tomorrow, ', '') }); save('moments', extra); closeSheet(); S.day = 0; render(); toast('Added to My Day'); });
+    var inp = sh.querySelector('#ma-addt'); if (inp) inp.addEventListener('input', function () { sh.querySelector('#ma-adderr').hidden = true; });
+  }
+  function refreshSheet() { var sh = screen.querySelector('.ma-sheet'); if (sh && S.sheet) sh.innerHTML = sheetHTML(S.sheet); }
+  function closeSheet(instant) {
+    var sh = screen.querySelector('.ma-sheet'), bg = screen.querySelector('.ma-sheetbg');
+    S.sheet = null;
+    if (!sh) return;
+    if (instant) { sh.remove(); bg && bg.remove(); return; }
+    sh.classList.remove('ma-open'); bg && bg.classList.remove('ma-open');
+    setTimeout(function () { sh.remove(); bg && bg.remove(); screen.scrollTop = 0; }, 320);
+  }
+  screen.addEventListener('scroll', function () { if (screen.scrollTop) screen.scrollTop = 0; });
+  screen.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.sheet) closeSheet(); });
+
+  function applyUI() {
+    phone.setAttribute('data-mt', UI.theme);
+    document.documentElement.style.setProperty('--mfont', fstack(UI.font));
+    document.querySelectorAll('[data-ptheme]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ptheme === UI.theme); });
+    var fs = $('ma-fsel'); if (fs) fs.value = UI.font;
+    document.dispatchEvent(new CustomEvent('munin:ui', { detail: UI }));
+  }
+
+  var W = { raf: 0, t: 0, energy: 0.35, target: 0.35, px: 0.5, py: 0.5, hover: false, cv: null, reduce: false };
+  try { W.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+  function waveStart() {
+    var cv = $('ma-wave'); if (!cv) { cancelAnimationFrame(W.raf); W.raf = 0; return; }
+    W.cv = cv;
+    var host = $('ma-voice');
+    var setTarget = function () { W.target = S.listening ? 1 : W.hover ? 0.75 : (S.settings.wake ? 0.38 : 0.12); };
+    host.addEventListener('pointermove', function (e) { var r = host.getBoundingClientRect(); W.px = (e.clientX - r.left) / r.width; W.py = (e.clientY - r.top) / r.height; W.hover = true; setTarget(); });
+    host.addEventListener('pointerleave', function () { W.hover = false; W.px = 0.5; setTarget(); });
+    host.addEventListener('pointerdown', function () { W.energy = 1.25; });
+    host.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); host.click(); } });
+    setTarget();
+    if (W.raf) return;
+    var loop = function () {
+      if (!document.body.contains(W.cv)) { W.raf = 0; return; }
+      drawWave(); W.raf = W.reduce ? 0 : requestAnimationFrame(loop);
+    };
+    loop();
+  }
+  function drawWave() {
+    var cv = W.cv, dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w) return;
+    if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+    var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    W.energy += (W.target - W.energy) * 0.06; W.t += 0.018 + W.energy * 0.03;
+    var dark = phone.getAttribute('data-mt') === 'dark';
+    var cols = dark ? ['rgba(76,141,255,0.95)', 'rgba(130,170,255,0.55)', 'rgba(94,234,212,0.45)', 'rgba(167,139,250,0.4)'] : ['rgba(37,99,235,0.9)', 'rgba(37,99,235,0.35)', 'rgba(14,165,233,0.4)', 'rgba(139,92,246,0.3)'];
+    var mid = h * 0.46;
+    for (var L = 0; L < 4; L++) {
+      var amp = (h * 0.2) * W.energy * (1 - L * 0.17), fq = 1.4 + L * 0.55, ph = W.t * (1 + L * 0.35) + L * 1.7;
+      c.beginPath();
+      for (var x = 0; x <= w; x += 3) {
+        var u = x / w, env = Math.pow(Math.sin(Math.PI * u), 2.2);
+        var near = Math.exp(-Math.pow((u - W.px) * 3.2, 2)) * (W.hover ? 0.9 : 0);
+        var y = mid + Math.sin(u * fq * Math.PI * 2 + ph) * amp * env * (1 + near) + Math.sin(u * 9 + ph * 1.7) * amp * 0.12 * env;
+        if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.strokeStyle = cols[L]; c.lineWidth = L === 0 ? 2.4 : 1.6; c.lineCap = 'round'; c.stroke();
+    }
+  }
+  function render() {
+    var html = S.tab === 'home' ? renderHome() : S.tab === 'ask' ? renderAsk() : S.tab === 'apps' ? renderApps() : S.tab === 'history' ? renderHistory() : renderDevice();
+    view.innerHTML = html;
+    document.querySelectorAll('.ma-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === S.tab); });
+    document.querySelectorAll('.ma-guide button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.go === S.tab || (b.dataset.go === 'home' && S.tab === 'ask' && false)); });
+    var orb = $('ma-orb'); if (orb) orb.setAttribute('aria-pressed', S.tab === 'ask');
+    renderComposer();
+    if (S.tab === 'home') waveStart();
+    if (S.tab === 'home' && S.anim) { S.anim = false; requestAnimationFrame(function () { requestAnimationFrame(function () { view.querySelectorAll('.arc').forEach(function (a) { a.style.strokeDashoffset = a.dataset.off; }); }); }); }
+    if (S.tab === 'ask') view.scrollTop = view.scrollHeight;
+    var bindSearch = function (id, key) { var el = $(id); if (el) el.addEventListener('input', function (e) { S[key] = e.target.value; var p = e.target.selectionStart; render(); var n = $(id); n.focus(); n.setSelectionRange(p, p); }); };
+    bindSearch('ma-search', 'q'); bindSearch('ma-asearch', 'aq');
+    var tf = $('ma-tfrom'), tt = $('ma-tto');
+    if (tf) tf.addEventListener('change', function () { S.tfrom = tf.value; });
+    if (tt) tt.addEventListener('change', function () { S.tto = tt.value; });
+    var duck = $('ma-duck');
+    if (duck) duck.addEventListener('input', function (e) { S.settings.duck = +e.target.value; save('settings', S.settings); $('ma-duckv').textContent = S.settings.duck + '%'; });
+  }
+  function go(tab) { S.tab = tab; S.open = -1; S.confirm = false; if (tab === 'home') S.anim = true; closeSheet(true); view.scrollTop = 0; render(); }
+
+  screen.addEventListener('click', function (e) {
+    var b = e.target.closest('button,[data-close],#ma-voice'); if (!b || !screen.contains(b)) return;
+    var dd = b.dataset, st = S.settings;
+    if (dd.close !== undefined) { closeSheet(); return; }
+    if (b.id === 'ma-voice') { W.energy = 1.3; go('ask'); micClick(); return; }
+    if (dd.tab) { go(dd.tab); return; }
+    if (b.id === 'ma-orb') { go('ask'); return; }
+    if (dd.ask) { closeSheet(true); go('ask'); send(dd.ask); return; }
+    if (dd.sheet) { openSheet(dd.sheet); return; }
+    if (dd.mom !== undefined) { openSheet('mom' + dd.mom); return; }
+    if (dd.ear) { S.ears[dd.ear] = !S.ears[dd.ear]; render(); refreshSheet(); toast((dd.ear === 'L' ? 'Left' : 'Right') + ' bud ' + (S.ears[dd.ear] ? 'back in' : 'out') + (!S.ears.L && !S.ears.R ? ', music paused' : '')); return; }
+    if (dd.mode) { S.mode = dd.mode; save('mode', S.mode); var mm = MODES[S.mode]; if (mm.noise) { st.noise = mm.noise; save('settings', st); } render(); toast(mm.n + ' mode on'); return; }
+    if (dd.wplay !== undefined) { var w0 = whispers[+dd.wplay]; if (cap.tts) cap.tts.speak(w0.t, { voice: st.voice }).catch(function () {}); else toast('In your ear: ' + w0.t); return; }
+    if (dd.wsnooze !== undefined) { S.wopen = -1; var w1 = whispers.splice(+dd.wsnooze, 1)[0]; w1.tm = 'In 10 min'; whispers.push(w1); save('whispers2', whispers); render(); toast('Snoozed for 10 minutes'); return; }
+    if (dd.wopen !== undefined) { S.wopen = S.wopen === +dd.wopen ? -1 : +dd.wopen; render(); return; }
+    if (dd.wdone !== undefined) { S.wopen = -1; whispers.splice(+dd.wdone, 1); save('whispers2', whispers); render(); toast('Done'); return; }
+    if (dd.hist !== undefined) { go('history'); S.open = +dd.hist; render(); return; }
+    if (dd.dayp !== undefined) { if (S.day < DAYS.length - 1) { S.day++; S.anim = true; render(); } return; }
+    if (dd.dayn !== undefined) { if (S.day > 0) { S.day--; S.anim = true; render(); } return; }
+    if (dd.goapps !== undefined) { go('apps'); return; }
+    if (dd.gohist !== undefined) { go('history'); return; }
+    if (dd.gohome !== undefined) { go('home'); return; }
+    if (dd.cyclenoise !== undefined) { var order = ['Noise cancel', 'Aware', 'Off']; st.noise = order[(order.indexOf(st.noise) + 1) % 3]; save('settings', st); render(); toast(st.noise === 'Off' ? 'Noise control off' : st.noise + ' on'); return; }
+    if (dd.theme) { UI.theme = dd.theme; save('app_ui', UI); applyUI(); render(); return; }
+    if (dd.font) { UI.font = dd.font; save('app_ui', UI); applyUI(); render(); return; }
+    if (dd.open !== undefined) { S.open = S.open === +dd.open ? -1 : +dd.open; render(); return; }
+    if (dd.sw) { st[dd.sw] = !st[dd.sw]; save('settings', st); render(); return; }
+    if (dd.noise) { st.noise = dd.noise; save('settings', st); render(); refreshSheet(); toast(st.noise === 'Off' ? 'Noise control off' : st.noise + ' on'); return; }
+    if (dd.voice) { st.voice = dd.voice; save('settings', st); render(); if (cap.tts) cap.tts.speak("Hi, I'm Munin. This is how I'll sound in your ear.", { voice: st.voice }).catch(function () {}); return; }
+    if (dd.aopen) { S.aopen = S.aopen === dd.aopen ? '' : dd.aopen; render(); return; }
+    if (dd.aconn) { if (S.connecting) return; var id = dd.aconn; S.connecting = id; render(); setTimeout(function () { appState[id] = { on: true, act: false }; save('apps', appState); S.connecting = ''; S.aopen = id; render(); toast(appById(id).n + ' connected'); }, 900); return; }
+    if (dd.aact) { var a2 = appState[dd.aact]; a2.act = !a2.act; save('apps', appState); render(); return; }
+    if (dd.aoff) { var nm = appById(dd.aoff).n; appState[dd.aoff] = { on: false, act: false }; save('apps', appState); S.aopen = ''; render(); toast(nm + ' disconnected'); return; }
+    var act = dd.act;
+    if (act === 'goask') { go('ask'); return; }
+    if (act === 'wake') { st.wake = !st.wake; save('settings', st); render(); return; }
+    if (act === 'swap') { var t0 = S.tfrom; S.tfrom = S.tto; S.tto = t0; render(); return; }
+    if (act === 'trans') { if (S.tfrom === S.tto) { toast('Pick two different languages'); return; } S.trans = { from: S.tfrom, to: S.tto }; S.thread.push({ r: 'm', text: 'Translate is on. Say something in ' + S.tfrom + ' and I will say it in ' + S.tto + '.' }); go('ask'); return; }
+    if (act === 'stoptrans') { S.trans = null; S.thread.push({ r: 'm', text: 'Translate is off. Ask me anything.' }); render(); return; }
+    if (act === 'aloud') { st.aloud = !st.aloud; save('settings', st); if (!st.aloud && cap.tts) { try { cap.tts.stop(); } catch (x) {} } render(); }
+    else if (act === 'playbrief') { if (cap.tts) cap.tts.speak(briefText(), { voice: st.voice }).catch(function () { toast('Could not play the briefing'); }); }
+    else if (act === 'find') toast('Playing a sound on both buds');
+    else if (act === 'clear') { S.confirm = true; render(); }
+    else if (act === 'cancelclear') { S.confirm = false; render(); }
+    else if (act === 'doclear') { S.history = []; save('history', S.history); S.confirm = false; render(); toast('History cleared'); }
+  });
+  document.querySelectorAll('.ma-guide button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
+  document.querySelectorAll('[data-ptheme]').forEach(function (b) { b.addEventListener('click', function () { UI.theme = b.dataset.ptheme; save('app_ui', UI); applyUI(); }); });
+  var fsel = $('ma-fsel'); if (fsel) fsel.addEventListener('change', function () { UI.font = fsel.value; save('app_ui', UI); applyUI(); if (S.tab === 'device') render(); });
+
+  var DEMOAPP = [
+    [/meeting|calendar|schedule|my day/i, 'gcal', 'Your next meeting is the design review at 3 PM, a 30 minute video call. After that you have the gym at 6:30.'],
+    [/email|inbox|mail/i, 'gmail', 'Three unread. The important one is your landlord: the lease renewal needs a reply by Friday. Your Amazon order arrives Tuesday.'],
+    [/sleep|recovery/i, 'whoop', 'You slept 7 hours 22 minutes. Sleep is 85 percent and recovery is 73, so a normal workout is fine today.'],
+    [/play|music|focus/i, 'spotify', 'Putting on your Deep Focus playlist now.'],
+    [/gym|traffic|get to/i, 'maps', 'The gym is 12 minutes away by car right now, with light traffic.'],
+    [/message|whatsapp/i, 'whatsapp', 'Two new chats. Your mom wants a call when you are free, and the college group is picking a reunion date.'],
+    [/slack|miss/i, 'slack', 'Two mentions in product. The design review moved to 3 PM, and Sam wants the launch numbers.'],
+    [/steps/i, 'health', '6,420 steps so far today, about 3 miles.'],
+    [/ride|uber/i, 'uber', 'A ride to the gym is about 9 dollars and a driver is 4 minutes away. Want me to book it?'],
+    [/list|to do|todo|launch plan/i, 'todoist', 'Three things due today: reply to your landlord, buy groceries and send the pitch deck.']
+  ];
+  var DEMO = [
+    [/what can you do/i, 'I answer anything you would type into a chatbot, out loud. Directions, translations, quick explanations, reminders, and help with whatever is on your screen.'],
+    [/japanese/i, 'Arigatou gozaimasu is the polite thank you. After a meal, say gochisousama deshita.'],
+    [/stretch|workout/i, 'Roll your shoulders back ten times, then clasp your hands behind you and open your chest for twenty seconds.'],
+    [/compound/i, 'Compound interest means you earn interest on your interest. Leave money growing long enough and the growth starts doing most of the work.']
+  ];
+  function demoAnswer(q) {
+    for (var j = 0; j < DEMOAPP.length; j++) if (DEMOAPP[j][0].test(q)) { var ap = appById(DEMOAPP[j][1]); return appOn(ap.id) ? DEMOAPP[j][2] : 'Connect ' + ap.n + ' in the Apps tab and I can tell you that.'; }
+    for (var i = 0; i < DEMO.length; i++) if (DEMO[i][0].test(q)) return DEMO[i][1];
+    return 'This preview is in demo mode, so I cannot answer that one live. Open the page in Claude and I will answer for real.';
+  }
+
+  var ctrl = null, API = '/api/ask', MEMS = load('mems', []), GEO = load('geo', null);
+  function getGeo(wait) {
+    return new Promise(function (res) {
+      if (GEO && Date.now() - GEO.t < 6 * H) return res(GEO);
+      if (!navigator.geolocation) return res(null);
+      var done = false, to = setTimeout(function () { if (!done) { done = true; res(null); } }, wait ? 6000 : 0);
+      navigator.geolocation.getCurrentPosition(function (p) {
+        GEO = { lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), t: Date.now() }; save('geo', GEO);
+        if (!done) { done = true; clearTimeout(to); res(GEO); }
+      }, function () { if (!done) { done = true; clearTimeout(to); res(null); } }, { maximumAge: 3600e3, timeout: 8000 });
+    });
+  }
+  function askMunin(body, o) {
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: o.signal }).then(function (r) {
+      if (!r.ok || !r.body) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || 'Munin is having trouble right now. Try again in a moment.'); });
+      var rd = r.body.getReader(), dec = new TextDecoder(), buf = '', text = '', gap = false;
+      function handle(line) {
+        if (!line.trim()) return; var ev; try { ev = JSON.parse(line); } catch (e) { return; }
+        if (ev.t === 'text') { if (gap && text && !/\s$/.test(text)) text += ' '; gap = false; text += ev.d; if (o.onText) o.onText(text); }
+        else if (ev.t === 'tool') { gap = true; if (o.onTool) o.onTool(ev); }
+        else if (ev.t === 'error') { if (!text) throw new Error(ev.d || 'Something went wrong.'); }
+      }
+      return (function pump() { return rd.read().then(function (x) { if (x.done) { handle(buf); return text; } buf += dec.decode(x.value, { stream: true }); var ls = buf.split('\n'); buf = ls.pop(); ls.forEach(handle); return pump(); }); })();
+    });
+  }
+  function fmtTime(d) { var h = d.getHours(), mm = String(d.getMinutes()).padStart(2, '0'); return (h % 12 || 12) + ':' + mm + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function onTool(ev) {
+    var inp = ev.input || {};
+    if (ev.name === 'remember' && inp.fact) { MEMS.push({ f: String(inp.fact).slice(0, 200), t: Date.now() }); MEMS = MEMS.slice(-50); save('mems', MEMS); }
+    if (ev.name === 'set_reminder' && inp.text) {
+      var due = new Date();
+      if (inp.minutes_from_now != null) due = new Date(Date.now() + Math.max(1, +inp.minutes_from_now) * 60000);
+      else if (inp.time_24h && /^\d{1,2}:\d{2}$/.test(inp.time_24h)) { var p = inp.time_24h.split(':'); due.setHours(+p[0], +p[1], 0, 0); if (inp.tomorrow || due.getTime() < Date.now()) due.setDate(due.getDate() + 1); }
+      else due = new Date(Date.now() + 30 * 60000);
+      whispers.unshift({ t: String(inp.text).slice(0, 140), cat: 'Reminder', tm: fmtTime(due), src: 'You asked Munin' + (due.toDateString() !== new Date().toDateString() ? ' · tomorrow' : ''), u: true, due: due.getTime(), rem: true });
+      save('whispers2', whispers);
+      try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (x) {}
+    }
+  }
+  setInterval(function () {
+    var now = Date.now(), hit = false;
+    whispers.forEach(function (w) { if (w.rem && !w.fired && w.due && w.due <= now) { w.fired = true; w.src = 'Reminded at ' + fmtTime(new Date()); hit = true; toast('Reminder: ' + w.t); if (cap.tts) cap.tts.speak('Reminder. ' + w.t, { voice: S.settings.voice }).catch(function () {}); try { if (document.hidden && window.Notification && Notification.permission === 'granted') new Notification('Munin', { body: w.t }); } catch (x) {} } });
+    if (hit) { save('whispers2', whispers); render(); }
+  }, 10000);
+  function send(text) {
+    text = (text || '').trim(); if (!text || S.busy) return;
+    if (cap.dict && S.listening) { try { cap.dict.stop(); } catch (x) {} S.listening = false; }
+    S.draft = ''; S.hint = ''; S.busy = true;
+    var hist = S.trans ? [] : S.thread.filter(function (x) { return x.text && !x.err && !x.sys; }).slice(-10).map(function (x) { return { role: x.r === 'u' ? 'user' : 'assistant', content: x.text }; });
+    hist.push({ role: 'user', content: text });
+    S.thread.push({ r: 'u', text: text });
+    var m = { r: 'm', text: '' }; S.thread.push(m);
+    S.tab = 'ask'; render();
+    var speakOn = !!(S.settings.aloud && cap.tts), spoken = 0;
+    if (speakOn) cap.tts.stop();
+    function feed(all, final) {
+      if (!speakOn) return;
+      var cut = all.length;
+      if (!final) { var re = /[.!?](\s|$)/g, mm, last = -1; while ((mm = re.exec(all))) last = mm.index + 1; cut = last; }
+      if (cut > spoken) { var seg = all.slice(spoken, cut).trim(); spoken = cut; if (seg) cap.tts.queue(seg, { voice: S.settings.voice }).catch(function () {}); }
+    }
+    function paint(t) { var bubbles = view.querySelectorAll('.ma-msg.m'); var last = bubbles[bubbles.length - 1]; if (last) { last.innerHTML = '<div class="who">MUNIN</div>' + esc(t); view.scrollTop = view.scrollHeight; } }
+    var finish = function (answer, ok) {
+      m.text = answer; if (!ok) m.err = true; S.busy = false;
+      if (ok && S.settings.keep && !S.trans) { S.history.unshift({ q: text, a: answer, t: Date.now() }); S.history = S.history.slice(0, 60); save('history', S.history); document.dispatchEvent(new Event('munin:changed')); }
+      render(); if (ok) feed(answer, true);
+    };
+    var weathery = /weather|rain|snow|temperature|umbrella|jacket|forecast|cold|hot out|sunny|wind|degrees/i.test(text);
+    getGeo(weathery).then(function (geo) {
+      ctrl = new AbortController();
+      var locale = navigator.language || 'en-US';
+      var body = {
+        messages: hist,
+        context: { now: new Date().toString(), tz: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, units: /US|LR|MM/.test(locale.split('-')[1] || 'US') ? 'f' : 'c', lat: geo ? geo.lat : null, lon: geo ? geo.lon : null, name: userName(), mode: S.mode, memories: MEMS.map(function (x) { return x.f; }), apps: APPS.filter(function (a) { return appOn(a.id); }).map(function (a) { return a.data; }), appsOff: APPS.filter(function (a) { return !appOn(a.id); }).map(function (a) { return a.n; }) },
+        translate: S.trans ? { from: S.trans.from, to: S.trans.to } : null
+      };
+      return askMunin(body, { signal: ctrl.signal, onText: function (t) { m.text = t; paint(t); feed(t, false); }, onTool: onTool });
+    }).then(function (t) { finish((t || '').trim() || 'I did not catch that. Try asking again.', true); })
+      .catch(function (e) { if (e && e.name === 'AbortError') { S.busy = false; render(); return; } finish(e && e.message && !/fetch|network/i.test(e.message) ? e.message : 'I could not reach my brain just now. Check your connection and try again.', false); });
+  }
+
+  function micClick() {
+    if (S.busy) return;
+    if (cap.dict) {
+      if (S.listening) { cap.dict.stop().then(function () { S.listening = false; var t = S.draft; render(); if (t.trim()) send(t); }).catch(function () { S.listening = false; render(); }); return; }
+      S.draft = ''; S.listening = true; S.hint = 'Listening. Tap the square when you are done.'; render();
+      cap.dict.start().catch(function (err) { S.listening = false; S.hint = err && err.code === 'not_granted' ? 'Mic is off for this page, so type instead.' : 'Could not start the mic. Type instead.'; render(); });
+      return;
+    }
+    S.hint = 'Voice input does not work in this browser. Type your question instead.'; render(); var inp0 = $('ma-input'); if (inp0) inp0.focus(); return;
+    var samples = ["What's my next meeting?", 'How did I sleep?', 'Any important emails?'];
+    var pick = samples[Math.floor(Math.random() * samples.length)];
+    S.listening = true; S.draft = ''; S.hint = 'Demo voice. Real mic works when opened in Claude.'; render();
+    var i = 0, iv = setInterval(function () { i++; S.draft = pick.slice(0, i); var inp = $('ma-input'); if (inp) inp.value = S.draft; if (i >= pick.length) { clearInterval(iv); setTimeout(function () { S.listening = false; send(pick); }, 350); } }, 38);
+  }
+
+  function setMode() {
+    var el = $('ma-mode'); if (!el || !cap.ready) return;
+    el.className = 'ma-note live'; el.querySelector('span').textContent = 'Live answers from Munin.';
+  }
+  function tick() { var d = new Date(), h = d.getHours() % 12 || 12; $('ma-clock').textContent = h + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  tick(); setInterval(tick, 30000);
+  applyUI(); render();
+
+  function webTTS() {
+    if (!('speechSynthesis' in window)) return null;
+    var ss = window.speechSynthesis, PREF = ['Samantha', 'Ava', 'Google US English', 'Allison', 'Karen', 'Serena', 'Daniel', 'Moira', 'Google UK English Female'];
+    var MAP = { buttery: 0, airy: 1, glassy: 2, rounded: 3 };
+    function pick(key) {
+      var vs = ss.getVoices().filter(function (v) { return /^en/i.test(v.lang); }); if (!vs.length) return null;
+      var ranked = PREF.map(function (n) { return vs.filter(function (v) { return v.name.indexOf(n) === 0; })[0]; }).filter(Boolean).concat(vs);
+      return ranked[(MAP[key] || 0) % ranked.length];
+    }
+    function utter(text, o) {
+      return new Promise(function (res, rej) {
+        var u = new SpeechSynthesisUtterance(text), v = pick(o && o.voice); if (v) u.voice = v; u.rate = 1.03;
+        u.onend = function () { res(); }; u.onerror = function (e) { (e.error === 'interrupted' || e.error === 'canceled') ? res() : rej(e); };
+        ss.speak(u);
+      });
+    }
+    return { speak: function (t, o) { ss.cancel(); return utter(t, o); }, queue: utter, stop: function () { ss.cancel(); } };
+  }
+  function webDict() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+    var r = null, cb = { p: [], f: [], s: [] }, stopRes = null, userStop = false;
+    function emit(k, v) { cb[k].forEach(function (f) { try { f(v); } catch (x) {} }); }
+    return {
+      onPartial: function (f) { cb.p.push(f); }, onFinal: function (f) { cb.f.push(f); }, onState: function (f) { cb.s.push(f); },
+      start: function () {
+        return new Promise(function (res, rej) {
+          try {
+            r = new SR(); r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = false; userStop = false;
+            r.onstart = function () { emit('s', { state: 'listening' }); res(); };
+            r.onresult = function (e) { var interim = ''; for (var i = e.resultIndex; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) emit('f', { text: t.trim() }); else interim += t; } if (interim) emit('p', { text: interim.trim() }); };
+            r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') rej({ code: 'not_granted' }); };
+            r.onend = function () { emit('s', { state: 'idle', reason: userStop ? 'stopped' : 'ended' }); if (stopRes) { stopRes(); stopRes = null; } };
+            r.start();
+          } catch (x) { rej({ code: 'failed' }); }
+        });
+      },
+      stop: function () { return new Promise(function (res) { if (!r) return res(); userStop = true; stopRes = res; try { r.stop(); } catch (x) { res(); } setTimeout(function () { if (stopRes) { stopRes(); stopRes = null; } }, 1500); }); }
+    };
+  }
+  function initCaps() {
+    cap.sample = true; cap.tts = webTTS(); cap.dict = webDict(); cap.ready = true;
+    if (cap.dict) {
+      var finals = '';
+      cap.dict.onPartial(function (p) { S.draft = (finals + ' ' + p.text).trim(); var inp = $('ma-input'); if (inp) inp.value = S.draft; });
+      cap.dict.onFinal(function (p) { finals = (finals + ' ' + p.text).trim(); S.draft = finals; var inp = $('ma-input'); if (inp) inp.value = S.draft; });
+      cap.dict.onState(function (s) { if (s.state === 'listening') { finals = ''; } if (s.state === 'idle' && S.listening) { S.listening = false; var t = S.draft; render(); if (t.trim() && s.reason !== 'stopped') send(t); } });
+    }
+    if (cap.tts && speechSynthesis.getVoices().length === 0) speechSynthesis.onvoiceschanged = function () {};
+    setMode(); render();
+  }
+  /* iOS only lets a page talk after a tap, so unlock speech on the first one */
+  document.addEventListener('pointerdown', function unlock() { document.removeEventListener('pointerdown', unlock); try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (x) {} });
+  /* memories in the Device tab */
+  screen.addEventListener('click', function (e) { var b = e.target.closest('[data-memdel]'); if (!b) return; MEMS.splice(+b.dataset.memdel, 1); save('mems', MEMS); render(); });
+  initCaps();
+  document.addEventListener('munin:sync', function () { S.history = load('history', S.history); S.anim = true; render(); });
+})();
+</script>
+</body>
+</html>
