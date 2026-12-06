@@ -323,7 +323,9 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   .ma-phone{width:100%!important;max-width:none!important;height:100%!important;border-radius:0!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important}
   .ma-screen{height:100%!important;max-height:none!important;min-height:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top,0px)}
   .ma-status{display:none!important}
-  .ma-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .ma-nav{padding-bottom:0!important;background:var(--card)}
+  .ma-tabs{padding:6px 6px max(6px,env(safe-area-inset-bottom,0px))!important;border-top:1px solid var(--line)}
+  .ma-tabs button{padding:6px 0 4px!important}
 }
 </style>
 </head>
