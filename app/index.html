@@ -11,8 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Munin">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Albert+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700&family=Kumbh+Sans:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Lexend+Zetta:wght@500&display=swap">
@@ -311,11 +310,18 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 #app .ma-copy{display:none!important}
 #app .ma-wrap{display:block!important;margin:0!important}
 .ma-input,#ma-input{font-size:16px!important}
+.ma-sublab{font-size:12.5px;font-weight:600;color:var(--sub);letter-spacing:.01em}
+.ma-fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:14.5px;font-weight:600}
+.ma-fbtn .cur{display:flex;align-items:center;gap:8px;color:var(--sub);font-weight:500;font-size:13px}
+.ma-fbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:560px),(display-mode:standalone){
-  body{display:block}
-  #app{padding:0!important}
-  .ma-phone{width:100vw!important;max-width:none!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important}
-  .ma-screen{height:100dvh!important;max-height:none!important;min-height:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top,0px)}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{display:block;position:fixed;inset:0}
+  #app{padding:0!important;position:fixed;inset:0}
+  .ma-wrap,.ma-phone{position:absolute!important;inset:0}
+  .ma-view{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .ma-phone{width:100%!important;max-width:none!important;height:100%!important;border-radius:0!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important}
+  .ma-screen{height:100%!important;max-height:none!important;min-height:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top,0px)}
   .ma-status{display:none!important}
   .ma-nav{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
@@ -563,8 +569,8 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     var voices = [['buttery', 'Calm'], ['airy', 'Bright'], ['glassy', 'Crisp'], ['rounded', 'Warm']];
     return '<div class="ma-top"><span class="ma-h2">Device</span></div>' +
       '<div class="ma-card" style="display:flex;gap:14px;align-items:center">' + (caseImg ? '<img src="' + caseImg + '" alt="" style="width:88px;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))">' : '') + '<div><div style="font-size:15px;font-weight:600">Munin Graphite</div><div class="ma-sub" style="font-size:12px;margin-top:2px">Connected · Left 84% · Right 81% · Case 62%</div></div></div>' +
-      '<p class="ma-label">Appearance</p><div class="ma-card" style="display:flex;flex-direction:column;gap:12px"><div class="ma-seg c2">' + [['dark', 'Dark'], ['light', 'Light']].map(function (t) { return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (UI.theme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="ma-fonts">' + FONTS.map(function (f) { return '<button type="button" data-font="' + f + '" aria-pressed="' + (UI.font === f) + '" style="font-family:' + fstack(f).replace(/"/g, '&quot;') + ',sans-serif"><b>Aa 84%</b><span>' + f + '</span></button>'; }).join('') + '</div></div>' +
+      '<p class="ma-label">Appearance</p><div class="ma-card" style="display:flex;flex-direction:column;gap:10px"><div class="ma-sublab">Theme</div><div class="ma-seg c2">' + [['dark', 'Dark'], ['light', 'Light']].map(function (t) { return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (UI.theme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="ma-sublab" style="margin-top:6px">Font</div><button type="button" class="ma-fbtn" data-fonts aria-expanded="' + !!S.fontsOpen + '"><span>Choose your font</span><span class="cur">' + esc(UI.font) + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:rotate(' + (S.fontsOpen ? 180 : 0) + 'deg)"><path d="M6 9l6 6 6-6"/></svg></span></button>' + (S.fontsOpen ? '<div class="ma-fonts">' + FONTS.map(function (f) { return '<button type="button" data-font="' + f + '" aria-pressed="' + (UI.font === f) + '" style="font-family:' + fstack(f).replace(/"/g, '&quot;') + ',sans-serif"><b>Aa 84%</b><span>' + f + '</span></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<p class="ma-label">Noise control</p><div class="ma-seg">' + ['Noise cancel', 'Off', 'Aware'].map(function (n) { return '<button type="button" data-noise="' + n + '" aria-pressed="' + (st.noise === n) + '">' + n + '</button>'; }).join('') + '</div>' +
       '<div class="ma-card"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><label for="ma-duck">Music while Munin talks</label><span id="ma-duckv" style="font-variant-numeric:tabular-nums;color:var(--blue)">' + st.duck + '%</span></div><input type="range" class="ma-range" id="ma-duck" min="0" max="100" step="5" value="' + st.duck + '" style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:4px"><span>Pause it</span><span>Keep it loud</span></div></div>' +
       '<p class="ma-label">Munin\'s voice</p><div class="ma-seg c4">' + voices.map(function (v) { return '<button type="button" data-voice="' + v[0] + '" aria-pressed="' + (st.voice === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
@@ -933,6 +939,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   /* iOS only lets a page talk after a tap, so unlock speech on the first one */
   document.addEventListener('pointerdown', function unlock() { document.removeEventListener('pointerdown', unlock); try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (x) {} });
   /* memories in the Device tab */
+  screen.addEventListener('click', function (e) { var fb = e.target.closest('[data-fonts]'); if (fb) { var st0 = view.scrollTop; S.fontsOpen = !S.fontsOpen; render(); view.scrollTop = st0; return; } });
   screen.addEventListener('click', function (e) { var b = e.target.closest('[data-memdel]'); if (!b) return; MEMS.splice(+b.dataset.memdel, 1); save('mems', MEMS); render(); });
   initCaps();
   document.addEventListener('munin:sync', function () { S.history = load('history', S.history); S.anim = true; render(); });
