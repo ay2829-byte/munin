@@ -119,3 +119,12 @@ export async function POST(req) {
   });
   return new Response(stream, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } });
 }
+
+// Health check: GET /api/ask?ping=1 runs one fixed tiny question so the setup can be verified.
+export async function GET(req) {
+  const u = new URL(req.url);
+  if (!u.searchParams.get('ping')) return json({ ok: true, model: MODEL }, 200);
+  const q = u.searchParams.get('ping') === 'weather' ? 'What is the weather in Austin right now?' : 'Say hello in five words.';
+  const r = await POST(new Request(req.url, { method: 'POST', headers: { host: req.headers.get('host') || '', 'content-type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: q }], context: { now: new Date().toString(), tz: 'America/Chicago' } }) }));
+  return new Response(await r.text(), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+}
