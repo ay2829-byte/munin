@@ -317,7 +317,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 @media (max-width:560px),(display-mode:standalone){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   body{display:block;position:fixed;inset:0}
-  #app{padding:0!important;position:fixed;top:0;left:0;right:0;bottom:auto;height:var(--apph,100%)}
+  #app{padding:0!important;position:fixed;inset:0}
   .ma-wrap,.ma-phone{position:absolute!important;inset:0}
   .ma-view{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .ma-phone{width:100%!important;max-width:none!important;height:100%!important;border-radius:0!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important}
@@ -330,16 +330,6 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 </style>
 </head>
 <body>
-<script>
-/* iOS home screen apps report a viewport that is short by the status bar height, which leaves a dead strip at the bottom. Size the app to the real screen instead. */
-(function () {
-  var standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  var ios = /iP(hone|od|ad)/.test(navigator.userAgent);
-  if (!standalone || !ios) return;
-  function fit() { var land = innerWidth > innerHeight, full = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height); document.documentElement.style.setProperty('--apph', Math.max(innerHeight, full) + 'px'); }
-  fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 300); });
-})();
-</script>
 <section id="app" style="padding: 40px 24px 120px; border-top: 1px solid #EEF0F3">
 <div class="ma-wrap" style="margin-top: 56px">
 <div class="ma-copy">
