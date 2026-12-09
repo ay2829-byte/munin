@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0C0F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Munin">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
@@ -315,8 +315,6 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 .ma-tabs{border-radius:999px!important;padding:5px!important;gap:2px;border:1px solid rgba(255,255,255,.12)!important;background:linear-gradient(180deg,rgba(52,58,70,.92),rgba(30,35,44,.94))!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 28px rgba(0,0,0,.4)}
 .ma-phone[data-mt="light"] .ma-tabs{border-color:rgba(15,23,42,.08)!important;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(244,246,249,.96))!important;box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(15,23,42,.12)}
 .ios-pwa .ma-tabs{-webkit-backdrop-filter:none;backdrop-filter:none}
-/* iOS bug: the page area stops short of the screen bottom and the strip below already acts as the home bar area, so no extra bottom padding */
-.ios-short .ma-nav{padding-bottom:4px!important}
 .ma-tabs button{border-radius:999px!important;padding:7px 0 6px!important;transition:background .25s,color .25s}
 .ma-tabs button[aria-selected="true"]{background:rgba(255,255,255,.11)}
 .ma-phone[data-mt="light"] .ma-tabs button[aria-selected="true"]{background:rgba(15,23,42,.07)}
@@ -346,7 +344,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   var standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   var ios = /iP(hone|od|ad)/.test(navigator.userAgent);
   if (!standalone || !ios) return;
-  function fit() { var land = innerWidth > innerHeight, full = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height); document.documentElement.classList.toggle('ios-short', full - innerHeight > 20); }
+  function fit() { var land = innerWidth > innerHeight, full = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height); document.documentElement.dataset.sz = 'inner ' + innerWidth + 'x' + innerHeight + ' · screen ' + screen.width + 'x' + screen.height; }
   document.documentElement.classList.add('ios-pwa');
   fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 300); });
 })();
@@ -969,6 +967,9 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   initCaps();
   document.addEventListener('munin:sync', function () { S.history = load('history', S.history); S.anim = true; render(); });
 })();
+</script>
+<script>
+(function () { var n = 0, t = 0; document.addEventListener('click', function (e) { if (!e.target.closest('.ma-wm, .ma-logo, [class*=wm]')) return; var now = Date.now(); n = now - t < 600 ? n + 1 : 1; t = now; if (n < 5) return; n = 0; var cs = getComputedStyle(document.documentElement), probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)'; document.body.appendChild(probe); var st = getComputedStyle(probe), msg = (document.documentElement.dataset.sz || ('inner ' + innerWidth + 'x' + innerHeight + ' · screen ' + screen.width + 'x' + screen.height)) + ' · safe top ' + st.top + ' bottom ' + st.bottom + ' · standalone ' + !!(navigator.standalone); probe.remove(); var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:12px;right:12px;top:40%;z-index:99;padding:14px;border-radius:12px;background:#111;color:#fff;font:13px/1.4 monospace'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); }); })();
 </script>
 <script>
 (function () { var ph = document.querySelector('.ma-phone'), meta = document.querySelector('meta[name=theme-color]'); if (!ph) return; function sync() { var bg = getComputedStyle(ph).getPropertyValue('--bg').trim() || '#0A0C0F'; document.documentElement.style.background = bg; document.body.style.background = bg; if (meta) meta.setAttribute('content', bg); } sync(); new MutationObserver(sync).observe(ph, { attributes: true, attributeFilter: ['data-mt'] }); })();
