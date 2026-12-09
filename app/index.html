@@ -327,7 +327,9 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 .ma-note.live i{background:#4C8DFF!important}
 .ma-view{position:relative}
 .ma-view>*{position:relative;z-index:1}
-.ma-view>.ma-aura{position:absolute;z-index:0;left:-18px;right:-18px;top:-10px;height:440px;pointer-events:none;overflow:hidden}
+.ma-view>.ma-aura{position:absolute;z-index:0;left:-18px;right:-18px;top:0;height:460px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 70%,transparent 100%)}
+.ma-aura i:nth-child(1){top:40px!important}.ma-aura i:nth-child(2){top:80px!important}
+.ios-pwa .ma-view{padding-top:0!important}
 .ma-aura i{position:absolute;border-radius:50%;filter:blur(48px);opacity:.5;animation:ma-drift 14s ease-in-out infinite alternate}
 .ma-aura i:nth-child(1){width:240px;height:240px;left:-70px;top:-50px;background:#2563EB}
 .ma-aura i:nth-child(2){width:210px;height:210px;right:-80px;top:20px;background:#4C8DFF;animation-delay:-5s}
