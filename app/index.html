@@ -321,6 +321,53 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
 /* app logo tiles: same size and frame for every brand */
 .ma-tile{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
 .ma-tile img.wh{width:74%!important;height:74%!important}
+/* Aurora home */
+.ma-dot:not(.off){color:#4C8DFF!important}
+.ma-budbtn .lv i{background:#4C8DFF!important}
+.ma-note.live i{background:#4C8DFF!important}
+.ma-view{position:relative}
+.ma-view>*{position:relative;z-index:1}
+.ma-view>.ma-aura{position:absolute;z-index:0;left:-18px;right:-18px;top:-10px;height:440px;pointer-events:none;overflow:hidden}
+.ma-aura i{position:absolute;border-radius:50%;filter:blur(48px);opacity:.5;animation:ma-drift 14s ease-in-out infinite alternate}
+.ma-aura i:nth-child(1){width:240px;height:240px;left:-70px;top:-50px;background:#2563EB}
+.ma-aura i:nth-child(2){width:210px;height:210px;right:-80px;top:20px;background:#4C8DFF;animation-delay:-5s}
+.ma-aura i:nth-child(3){width:200px;height:170px;left:90px;top:190px;background:#1E3A8A;opacity:.35;animation-delay:-9s}
+.ma-phone[data-mt="light"] .ma-aura i{opacity:.28}
+@keyframes ma-drift{to{transform:translate(18px,14px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ma-aura i{animation:none}}
+.ma-voice{--vink:#FFFFFF;border:0!important;background:radial-gradient(90% 120% at 0% 0%,#3B82F6 0%,transparent 55%),radial-gradient(90% 120% at 100% 0%,#2563EB 0%,transparent 60%),radial-gradient(120% 90% at 50% 120%,#60A5FA 0%,transparent 60%),#0D1A3D!important;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 16px 40px rgba(37,99,235,.32),0 0 70px rgba(76,141,255,.2)}
+.ma-phone[data-mt="light"] .ma-voice{background:radial-gradient(90% 120% at 0% 0%,#60A5FA 0%,transparent 55%),radial-gradient(90% 120% at 100% 0%,#3B82F6 0%,transparent 60%),radial-gradient(120% 90% at 50% 120%,#93C5FD 0%,transparent 60%),#1D4ED8!important;box-shadow:0 18px 34px rgba(37,99,235,.28)}
+.ma-voice .vm,.ma-voice .vt{color:#fff!important}
+.ma-ctx{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.ma-ctx::-webkit-scrollbar{display:none}
+.ma-ctx span{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+.ma-ctx i{width:6px;height:6px;border-radius:50%;background:#4C8DFF}
+.ma-qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ma-qa button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--sub)}
+.ma-qa b{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.ma-qa button:active b{transform:scale(.96)}
+.ma-qa button:focus-visible b{outline:2px solid var(--blue);outline-offset:2px}
+.ma-modes button{gap:3px!important;padding:8px 4px!important;border-radius:16px!important;font-weight:600!important}
+.ma-modes .d{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--sub);transition:background .25s,color .25s}
+.ma-modes button[aria-pressed="true"]{color:var(--ink)!important;background:color-mix(in srgb,#2563EB 12%,var(--card))!important;border-color:color-mix(in srgb,#2563EB 60%,transparent)!important}
+.ma-modes button[aria-pressed="true"] .d{background:#2563EB;color:#fff}
+.ma-ins{border-radius:22px;padding:15px;background:linear-gradient(140deg,color-mix(in srgb,#2563EB 18%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,#2563EB 32%,transparent)}
+.ma-ins .k{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#7FB0FF}
+.ma-phone[data-mt="light"] .ma-ins .k{color:#2563EB}
+.ma-ins p{margin:8px 0 12px;font-size:14px;font-weight:500;line-height:1.45;color:var(--ink)}
+.ma-ins .ac{display:flex;gap:8px}
+.ma-ins button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card2);color:var(--ink)}
+.ma-ins button:first-child{background:#2563EB;color:#fff}
+.ma-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ma-today button{all:unset;cursor:pointer;box-sizing:border-box;border-radius:18px;padding:13px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.ma-today button::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#4C8DFF;opacity:.16;filter:blur(8px)}
+.ma-today b{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.ma-today span{font-size:11px;color:var(--sub);font-weight:500}
+.ma-today i{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(37,99,235,.16);color:#4C8DFF}
+.ma-buds{all:unset;cursor:pointer;box-sizing:border-box;border-radius:22px;padding:15px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ma-buds span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--sub);font-weight:600}
+.ma-buds svg{width:48px;height:48px}
+.ma-buds b{font-size:13.5px;color:var(--ink);font-weight:700}
 .ma-sublab{font-size:12.5px;font-weight:600;color:var(--sub);letter-spacing:.01em}
 .ma-fbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--card2);color:var(--ink);font-size:14.5px;font-weight:600}
 .ma-fbtn .cur{display:flex;align-items:center;gap:8px;color:var(--sub);font-weight:500;font-size:13px}
@@ -394,7 +441,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     settings: load('settings', { wake: true, aloud: true, screen: true, keep: true, noise: 'Noise cancel', duck: 20, voice: 'buttery' }),
     thread: [], busy: false, listening: false, draft: '', hint: '', q: '', open: -1, confirm: false, aq: '', aopen: '', connecting: ''
   };
-  var UI = load('app_ui', { theme: 'dark', font: 'Be Vietnam Pro' });
+  var UI = load('app_ui2', { theme: 'dark', font: 'System (SF Pro)' });
   var FONTS = ['Be Vietnam Pro', 'Albert Sans', 'Jost', 'Wix Madefor Display', 'Kumbh Sans', 'Golos Text', 'Mulish', 'System (SF Pro)'];
   function fstack(f) { return f === 'System (SF Pro)' ? '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue"' : "'" + f + "'"; }
   var cap = { sample: null, tts: null, dict: null, ready: false };
@@ -443,6 +490,19 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   (function () { var d = new Date(Date.now() - 2 * 864e5); DAYS[2].label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase(); })();
 
   var I = {
+    msun: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2.8v1.9M12 19.3v1.9M2.8 12h1.9M19.3 12h1.9M5.5 5.5l1.35 1.35M17.15 17.15l1.35 1.35M5.5 18.5l1.35-1.35M17.15 6.85l1.35-1.35"></path>',
+    mmoon: '<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"></path>',
+    mcar: '<path d="M4 16.5v-3.4c0-.5.2-1 .5-1.4L6.4 9.4l1.2-2.9A2 2 0 0 1 9.5 5.3h5a2 2 0 0 1 1.9 1.2l1.2 2.9 1.9 2.3c.3.4.5.9.5 1.4v3.4z"></path><path d="M6.5 16.5v2M17.5 16.5v2M6.6 9.6h10.8"></path><circle cx="8" cy="13.4" r=".9" fill="currentColor" stroke="none"></circle><circle cx="16" cy="13.4" r=".9" fill="currentColor" stroke="none"></circle>',
+    mpulse: '<path d="M3 12.5h3.6l2.2-5.3 4 11 2.6-7.2 1.5 1.5H21"></path>',
+    qglobe: '<circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"></path>',
+    qbrief: '<path d="M5 6h14M5 10h14M5 14h9M5 18h6"></path>',
+    qnote: '<path d="M6 4h9l3 3v13H6z"></path><path d="M9 11h6M9 15h4"></path>',
+    qfind: '<circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="7.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path>',
+    qspark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path>',
+    qlist: '<path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1" fill="currentColor"></circle><circle cx="4" cy="12" r="1" fill="currentColor"></circle><circle cx="4" cy="18" r="1" fill="currentColor"></circle>',
+    qchat: '<path d="M5 5h14v10H10l-5 4z"></path>',
+    qapps: '<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>',
+    
     mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3"></path>',
     stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"></rect>',
     send: '<path d="M12 19V5M5 12l7-7 7 7"></path>',
@@ -500,6 +560,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   S.mode = load('mode', 'everyday'); S.ears = { L: true, R: true }; S.trans = null; S.tfrom = 'English'; S.tto = 'Spanish';
   var LANGS = ['English', 'Spanish', 'Hindi', 'Japanese', 'French', 'Mandarin', 'German'];
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+  function todayCount() { var d = new Date().toDateString(); return S.history.filter(function (h) { return new Date(h.t).toDateString() === d; }).length; }
   function renderHome() {
     var st = S.settings, md = MODES[S.mode], nm = userName().split(' ')[0];
     var earTxt = function (k, pct) { var on = S.ears[k]; return '<button type="button" class="ma-ear' + (on ? '' : ' out') + '" data-ear="' + k + '" aria-pressed="' + on + '" aria-label="' + (k === 'L' ? 'Left' : 'Right') + ' bud ' + (on ? 'in ear' : 'out') + '. Tap to change">' + (k === 'L' ? 'Left' : 'Right') + '<b>' + pct + '%</b><div class="ma-bar"><span style="width:' + pct + '%"></span></div><em>' + (on ? 'In ear' : 'Out') + '</em></button>'; };
@@ -514,15 +575,20 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     wl += rest.map(function (x) { var op = S.wopen === x.i; return '<div class="ma-wr' + (op ? ' op' : '') + '"><button type="button" class="ma-ck" data-wdone="' + x.i + '" aria-label="Mark done: ' + esc(x.w.t) + '">' + ic('check', 14, 2.6) + '</button><button type="button" class="ma-wt" data-wopen="' + x.i + '" aria-expanded="' + op + '"><b>' + esc(x.w.t) + '</b><span>' + esc(x.w.cat) + ' · ' + esc(x.w.src) + '</span></button><span class="tm">' + esc(x.w.tm) + '</span>' + (op ? '<div class="ma-wx">' + acts(x.i, false) + '</div>' : '') + '</div>'; }).join('');
     var opt = function (v) { return LANGS.map(function (l) { return '<option' + (l === v ? ' selected' : '') + '>' + l + '</option>'; }).join(''); };
     var recent = S.history.slice(0, 3).map(function (h, i) { return '<button type="button" class="ma-row" data-hist="' + i + '"><b>' + esc(h.q) + '</b><span>' + esc(ago(h.t)) + '</span></button>'; }).join('');
-    return '<div class="ma-top"><span class="ma-wm" style="font-size:15px;margin:0">munin</span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="ma-dot' + (st.wake ? '' : ' off') + '" data-act="wake" aria-pressed="' + st.wake + '" aria-label="' + (st.wake ? 'Listening for Hey Munin. Tap to turn off' : 'Wake word off. Tap to turn on') + '">' + ic('mic', 16) + '</button><button type="button" class="ma-budbtn" data-sheet="buds" aria-label="Your buds, ' + (none ? 'both out' : 'battery 84 percent') + '">' + ic('bud', 17, 1.8) + (none ? 'Out' : '84%') + '<span class="lv" aria-hidden="true"><i style="right:' + (none ? '100' : '18') + '%"></i></span></button></span></div>' +
+    return '<div class="ma-aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="ma-top"><span class="ma-wm" style="font-size:15px;margin:0">munin</span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="ma-dot' + (st.wake ? '' : ' off') + '" data-act="wake" aria-pressed="' + st.wake + '" aria-label="' + (st.wake ? 'Listening for Hey Munin. Tap to turn off' : 'Wake word off. Tap to turn on') + '">' + ic('mic', 16) + '</button><button type="button" class="ma-budbtn" data-sheet="buds" aria-label="Your buds, ' + (none ? 'both out' : 'battery 84 percent') + '">' + ic('bud', 17, 1.8) + (none ? 'Out' : '84%') + '<span class="lv" aria-hidden="true"><i style="right:' + (none ? '100' : '18') + '%"></i></span></button></span></div>' +
       '<div><p class="ma-h">' + greeting() + ', ' + esc(nm) + '</p><p class="ma-sub">' + (none ? 'Your buds are in the case.' : !both ? (S.ears.L ? 'Right' : 'Left') + ' bud is out. ' + md.sub : md.sub) + '</p></div>' +
       '<div class="ma-voice" id="ma-voice" role="button" tabindex="0" aria-label="Talk to Munin"><canvas id="ma-wave" aria-hidden="true"></canvas><span class="vm">' + (st.wake ? 'LISTENING FOR HEY MUNIN' : 'WAKE WORD OFF') + '</span><span class="vt"><b>Tap to talk</b><span>Or just say Hey Munin</span></span></div>' +
-      '<p class="ma-label">Mode</p><div class="ma-modes" role="group" aria-label="Mode">' + Object.keys(MODES).map(function (k) { return '<button type="button" data-mode="' + k + '" aria-pressed="' + (S.mode === k) + '">' + ic(MODES[k].ic, 20) + MODES[k].n + '</button>'; }).join('') + '</div><p class="ma-sub" style="margin-top:-6px;font-size:12.5px">' + md.desc + '</p>' +
+      '<div class="ma-ctx">' + (feat ? '<span><i></i>' + esc(feat.w.tm) + ' · ' + esc(feat.w.t.length > 26 ? feat.w.t.slice(0, 25) + '…' : feat.w.t) + '</span>' : '') + '<span><i></i>' + todayCount() + ' answers today</span><span><i></i>Buds 84%</span></div>' +
+      '<div class="ma-qa">' + [['qglobe', 'Translate', 'data-act="trans"'], ['qbrief', 'Brief me', 'data-act="playbrief"'], ['qnote', 'Note', 'data-act="note"'], ['qfind', 'Find buds', 'data-act="find"']].map(function (q) { return '<button type="button" ' + q[2] + '><b>' + ic(q[0], 19) + '</b>' + q[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="ma-label">Mode</p><div class="ma-modes" role="group" aria-label="Mode">' + Object.keys(MODES).map(function (k) { return '<button type="button" data-mode="' + k + '" aria-pressed="' + (S.mode === k) + '"><span class="d">' + ic({ everyday: 'msun', focus: 'mmoon', commute: 'mcar', workout: 'mpulse' }[k] || MODES[k].ic, 20) + '</span>' + MODES[k].n + '</button>'; }).join('') + '</div><p class="ma-sub" style="margin-top:-6px;font-size:12.5px">' + md.desc + '</p>' +
+      (S.insDone ? '' : '<div class="ma-ins"><div class="k">' + ic('qspark', 13) + 'MUNIN NOTICED</div><p>You have a free 45 minutes at 4 PM. Want me to hold it for deep work and mute notifications?</p><div class="ac"><button type="button" data-ins="yes">Hold it</button><button type="button" data-ins="no">Not now</button></div></div>') +
       '<div class="ma-card ma-up"><div class="ma-uph"><div><b>Up next</b><span>What Munin will say in your ear</span></div><span class="ct">' + list.length + '</span></div>' + (wl || '<div class="ma-done">' + ic('check', 18, 2.4) + '<span>You are all caught up</span></div>') + (hidden ? '<p class="ma-held">' + ic('focus', 13) + hidden + ' more held until Focus ends</p>' : '') + '</div>' +
+      '<p class="ma-label">Today</p><div class="ma-today"><button type="button" data-tab-go="ask"><i>' + ic('qlist', 13) + '</i><b>' + list.length + '</b><span>Up next</span></button><button type="button" data-tab-go="history"><i>' + ic('qchat', 13) + '</i><b>' + todayCount() + '</b><span>Answers today</span></button><button type="button" data-tab-go="apps"><i>' + ic('qapps', 13) + '</i><b>' + appsOn() + '</b><span>Apps on</span></button></div>' +
+      '<p class="ma-label">Your buds</p><button type="button" class="ma-buds" data-sheet="buds" aria-label="Buds battery. Left 86, right 82, case 64 percent">' + [['Left', 86, '#2563EB'], ['Right', 82, '#2563EB'], ['Case', 64, '#4C8DFF']].map(function (b) { var c = 2 * Math.PI * 19; return '<span><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"></circle><circle cx="23" cy="23" r="19" fill="none" stroke="' + b[2] + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - b[1] / 100)).toFixed(1) + '" transform="rotate(-90 23 23)"></circle></svg><b>' + b[1] + '%</b>' + b[0] + '</span>'; }).join('') + '</button>' +
       '<div class="ma-card"><div class="ma-hdr"><b>Live translate</b>' + ic('globe', 18) + '</div><p class="ma-sub" style="font-size:12.5px">Talk with anyone. You hear them in your language, they hear you in theirs.</p>' +
       '<div class="ma-tr"><label for="ma-tfrom" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">From</label><select id="ma-tfrom">' + opt(S.tfrom) + '</select><button type="button" class="ma-wb" data-act="swap" aria-label="Swap languages" style="width:36px;height:36px">' + ic('swap', 16) + '</button><label for="ma-tto" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">To</label><select id="ma-tto">' + opt(S.tto) + '</select></div>' +
       '<button type="button" class="ma-btn pri" data-act="trans" style="box-shadow:none">Start translating</button></div>' +
-      '<p class="ma-label">Try asking</p><div class="ma-chips">' + ["What's my next meeting?", 'Any important emails?', 'How did I sleep?', 'Say thank you in Japanese'].map(function (c) { return '<button type="button" class="ma-chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+      
       (recent ? '<p class="ma-label">Recent</p><div class="ma-card" style="padding:4px 14px">' + recent + '</div>' : '');
   }
 
@@ -697,7 +763,7 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
     W.energy += (W.target - W.energy) * 0.06; W.t += 0.018 + W.energy * 0.03;
     var dark = phone.getAttribute('data-mt') === 'dark';
-    var cols = dark ? ['rgba(76,141,255,0.95)', 'rgba(130,170,255,0.55)', 'rgba(94,234,212,0.45)', 'rgba(167,139,250,0.4)'] : ['rgba(37,99,235,0.9)', 'rgba(37,99,235,0.35)', 'rgba(14,165,233,0.4)', 'rgba(139,92,246,0.3)'];
+    var cols = ['rgba(255,255,255,0.95)', 'rgba(191,219,254,0.6)', 'rgba(147,197,253,0.5)', 'rgba(219,234,254,0.4)'];
     var mid = h * 0.46;
     for (var L = 0; L < 4; L++) {
       var amp = (h * 0.2) * W.energy * (1 - L * 0.17), fq = 1.4 + L * 0.55, ph = W.t * (1 + L * 0.35) + L * 1.7;
@@ -754,8 +820,8 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     if (dd.gohist !== undefined) { go('history'); return; }
     if (dd.gohome !== undefined) { go('home'); return; }
     if (dd.cyclenoise !== undefined) { var order = ['Noise cancel', 'Aware', 'Off']; st.noise = order[(order.indexOf(st.noise) + 1) % 3]; save('settings', st); render(); toast(st.noise === 'Off' ? 'Noise control off' : st.noise + ' on'); return; }
-    if (dd.theme) { UI.theme = dd.theme; save('app_ui', UI); applyUI(); render(); return; }
-    if (dd.font) { UI.font = dd.font; save('app_ui', UI); applyUI(); render(); return; }
+    if (dd.theme) { UI.theme = dd.theme; save('app_ui2', UI); applyUI(); render(); return; }
+    if (dd.font) { UI.font = dd.font; save('app_ui2', UI); applyUI(); render(); return; }
     if (dd.open !== undefined) { S.open = S.open === +dd.open ? -1 : +dd.open; render(); return; }
     if (dd.sw) { st[dd.sw] = !st[dd.sw]; save('settings', st); render(); return; }
     if (dd.noise) { st.noise = dd.noise; save('settings', st); render(); refreshSheet(); toast(st.noise === 'Off' ? 'Noise control off' : st.noise + ' on'); return; }
@@ -778,8 +844,8 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
     else if (act === 'doclear') { S.history = []; save('history', S.history); S.confirm = false; render(); toast('History cleared'); }
   });
   document.querySelectorAll('.ma-guide button').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-  document.querySelectorAll('[data-ptheme]').forEach(function (b) { b.addEventListener('click', function () { UI.theme = b.dataset.ptheme; save('app_ui', UI); applyUI(); }); });
-  var fsel = $('ma-fsel'); if (fsel) fsel.addEventListener('change', function () { UI.font = fsel.value; save('app_ui', UI); applyUI(); if (S.tab === 'device') render(); });
+  document.querySelectorAll('[data-ptheme]').forEach(function (b) { b.addEventListener('click', function () { UI.theme = b.dataset.ptheme; save('app_ui2', UI); applyUI(); }); });
+  var fsel = $('ma-fsel'); if (fsel) fsel.addEventListener('change', function () { UI.font = fsel.value; save('app_ui2', UI); applyUI(); if (S.tab === 'device') render(); });
 
   var DEMOAPP = [
     [/meeting|calendar|schedule|my day/i, 'gcal', 'Your next meeting is the design review at 3 PM, a 30 minute video call. After that you have the gym at 6:30.'],
@@ -962,6 +1028,12 @@ body{min-height:100dvh;display:flex;align-items:center;justify-content:center;fo
   /* iOS only lets a page talk after a tap, so unlock speech on the first one */
   document.addEventListener('pointerdown', function unlock() { document.removeEventListener('pointerdown', unlock); try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (x) {} });
   /* memories in the Device tab */
+  screen.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ins],[data-act="note"],[data-tab-go]'); if (!b) return;
+    if (b.dataset.ins) { S.insDone = true; if (b.dataset.ins === 'yes') toast('Held 4 to 4:45 PM for deep work'); render(); return; }
+    if (b.dataset.tabGo) { S.tab = b.dataset.tabGo; render(); return; }
+    S.tab = 'ask'; S.draft = 'Remember that '; render(); var inp = $('ma-input'); if (inp) { inp.value = S.draft; inp.focus({ preventScroll: true }); }
+  });
   screen.addEventListener('click', function (e) { var fb = e.target.closest('[data-fonts]'); if (fb) { var st0 = view.scrollTop; S.fontsOpen = !S.fontsOpen; render(); view.scrollTop = st0; return; } });
   screen.addEventListener('click', function (e) { var b = e.target.closest('[data-memdel]'); if (!b) return; MEMS.splice(+b.dataset.memdel, 1); save('mems', MEMS); render(); });
   initCaps();
